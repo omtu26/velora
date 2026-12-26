@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELORA – udkast 2: Bordet dækkes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/forside.css">
+  <style>
+    .topbar { position: fixed; inset: 0 0 auto; transition: background .3s ease, color .3s ease; }
+    .topbar.lys { background: rgb(248 244 238 / .9); backdrop-filter: blur(8px); }
+
+    /* Rejsen: høj sektion med en fastlåst scene */
+    .rejse { height: 340vh; position: relative; }
+    .scene {
+      position: sticky; top: 0; height: 100svh; overflow: hidden;
+      display: grid; place-items: center;
+      background: radial-gradient(110% 80% at 50% 45%, var(--elfenben), var(--linned));
+    }
+
+    /* Bordet: en flade, der vippes bagover, når kortene lander */
+    .bord {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      perspective: 1600px;
+    }
+    .flade {
+      position: relative;
+      width: min(92vw, 980px); aspect-ratio: 16 / 10;
+      transform-style: preserve-3d;
+    }
+    .flade .papir {
+      position: absolute;
+      font-size: clamp(11px, 1.5vw, 19px);
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+
+    /* Navnet i midten */
+    .titel {
+      position: relative; z-index: 2; text-align: center; pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .titel .logo {
+      display: block; color: var(--sand-dyb);
+      font-size: clamp(2.2rem, 7vw, 6rem);
+      letter-spacing: var(--sp, 0.04em);
+      margin-right: calc(var(--sp, 0.04em) * -1);
+    }
+    .titel .lille {
+      display: block; margin-top: var(--luft-4);
+      font-size: var(--str-xs); letter-spacing: var(--spaerring-label); text-transform: uppercase; color: var(--taupe);
+    }
+
+    .slut {
+      position: absolute; z-index: 3; left: 50%; bottom: 6vh; translate: -50% 0;
+      width: min(90vw, 36rem); text-align: center;
+      background: rgb(248 244 238 / .92); backdrop-filter: blur(6px);
+      padding: var(--luft-5); box-shadow: var(--skygge);
+      opacity: 0; transform: translateY(24px);
+      will-change: transform, opacity;
+    }
+    .slut h2 { margin-bottom: var(--luft-3); }
+    .slut p { margin: 0 auto var(--luft-4); color: var(--taupe); }
+
+    @media (max-width: 640px) {
+      .flade { width: 88vw; aspect-ratio: 3 / 4; }
+      .flade .papir { font-size: 12px; }
+      .slut { padding: var(--luft-4); bottom: 4vh; }
+      .slut h2 { font-size: 1.6rem; }
+    }
+
+    .scroll-hint {
+      position: absolute; bottom: 4vh; left: 50%; translate: -50% 0;
+      display: grid; justify-items: center; gap: var(--luft-2);
+      font-size: var(--str-xs); letter-spacing: var(--spaerring-label); text-transform: uppercase; color: var(--taupe);
+    }
+    .scroll-hint i { width: 1px; height: 40px; background: linear-gradient(var(--sand-dyb), transparent); animation: dryp 1.8s ease-in-out infinite; transform-origin: top; }
+    @keyframes dryp { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+    .efter { padding: var(--luft-7) 0; }
+    .efter .gitter { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--luft-5); margin-top: var(--luft-5); }
+    .efter .gitter .papir { font-size: 15px; margin-bottom: var(--luft-3); }
+    .efter h3 { margin: 0 0 var(--luft-1); }
+    .efter .gitter p { color: var(--taupe); font-size: var(--str-s); }
+
+    /* Uden animation: vis slutbilledet med det samme */
+    @media (prefers-reduced-motion: reduce) {
+      .rejse { height: auto; }
+      .scene { position: relative; min-height: 100svh; }
+      .scroll-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="beholder">
+      <a class="logo" href="#">Velora</a>
+      <nav><a href="#">Produkter</a><a href="#">Prøv selv</a><a href="#">Kontakt</a></nav>
+    </div>
+  </header>
+
+  <section class="rejse" id="rejse" aria-label="Velkommen">
+    <div class="scene">
+      <div class="bord" aria-hidden="true">
+        <div class="flade" id="flade">
+          <!-- data-x/y: slutposition i % af bordet. data-fx/fy: hvor kortet kommer fra. data-r: drejning -->
+          <div class="papir papir--menu"     data-m="54,2,38" data-x="44" data-y="8"  data-w="13" data-fx="0"    data-fy="-120" data-r="-2" data-fr="-25"><span class="lille">Menu</span><span class="overskrift">Aftenens menu</span><span class="linje">Hjertesalat med sprøde rødbeder</span><span class="prik"></span><span class="linje">Kalvecuvette, timian og rødvinssky</span><span class="prik"></span><span class="linje">Hvid chokolade og hindbær</span></div>
+          <div class="papir papir--bordkort papir--ramme" data-x="8"  data-y="18" data-w="22" data-fx="-140" data-fy="-30" data-r="-6" data-fr="-40" data-m="4,4,42"><p class="navn">Sofie</p><span class="lille">Bord 1</span></div>
+          <div class="papir papir--bordkort papir--ramme" data-x="70" data-y="16" data-w="22" data-fx="140"  data-fy="-40" data-r="5"  data-fr="35" data-m="4,28,42"><p class="navn">Mikkel</p><span class="lille">Bord 1</span></div>
+          <div class="papir papir--bordkort papir--ramme" data-x="12" data-y="62" data-w="20" data-fx="-130" data-fy="60"  data-r="4"  data-fr="30" data-m="4,52,42"><p class="navn">Ida</p><span class="lille">Bord 2</span></div>
+          <div class="papir papir--bordkort papir--ramme" data-x="68" data-y="64" data-w="20" data-fx="130"  data-fy="70"  data-r="-4" data-fr="-30" data-m="4,76,42"><p class="navn">Jonas</p><span class="lille">Bord 2</span></div>
+          <div class="papir papir--skilt"    data-m="52,52,40" data-x="40" data-y="58" data-w="20" data-fx="0"    data-fy="140" data-r="1"  data-fr="15"><span class="lille">Velkommen til</span><span class="stor">Sofie &amp; Mikkels bryllup</span></div>
+        </div>
+      </div>
+
+      <div class="titel" id="titel">
+        <span class="logo">Velora</span>
+        <span class="lille">Bordkort · Dekorationer · Skilte</span>
+      </div>
+
+      <div class="slut" id="slut">
+        <h2>Hvert bord fortæller jeres historie</h2>
+        <p>Prøv jeres egne navne på vores skabeloner, og se resultatet, før I bestiller.</p>
+        <a class="knap" href="#">Prøv et bordkort</a>
+      </div>
+
+      <div class="scroll-hint" id="hint">Scroll<i></i></div>
+    </div>
+  </section>
+
+  <main class="beholder efter">
+    <span class="label">Kollektionen</span>
+    <h2>Alt til bordet</h2>
+    <div class="gitter">
+      <div><div class="papir papir--bordkort papir--ramme"><p class="navn">Bordkort</p><span class="lille">Med navn og bord</span></div><h3>Bordkort</h3><p>Navn, bord og eventuelt en lille tekst.</p></div>
+      <div><div class="papir papir--bordkort" style="background:var(--linned)"><p class="navn">Menukort</p><span class="lille">Aftenens retter</span></div><h3>Menukort</h3><p>Aftenens retter sat smukt op.</p></div>
+      <div><div class="papir papir--bordkort" style="background:var(--sand);color:var(--hvid)"><p class="navn">Velkommen</p><span class="lille" style="color:var(--hvid)">Skilte</span></div><h3>Skilte og dekorationer</h3><p>Velkomstskilt, bordplan og pynt.</p></div>
+    </div>
+  </main>
+
+  <nav class="udkast-skift" aria-label="Udkast">Udkast <a href="udkast-1-konvolut.html">1</a><a href="udkast-2-bordet.html" aria-current="page">2</a><a href="udkast-3-navnet.html">3</a><a href="udkast-4-atelier.html">4</a><a href="udkast-5-folie.html">5</a><a href="udkast-6-buer.html">6</a><a href="udkast-7-scroll.html">7</a></nav>
+
+  <script>
+    const rejse = document.getElementById('rejse');
+    const flade = document.getElementById('flade');
+    const titel = document.getElementById('titel');
+    const logo = titel.querySelector('.logo');
+    const slut = document.getElementById('slut');
+    const hint = document.getElementById('hint');
+    const topbar = document.getElementById('topbar');
+    const kort = [...flade.querySelectorAll('.papir')];
+    const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Placér kortene på bordet (høj opstilling på smalle skærme)
+    const smal = matchMedia('(max-width: 640px)');
+    function placer() {
+      kort.forEach(k => {
+        const [x, y, w] = smal.matches ? k.dataset.m.split(',') : [k.dataset.x, k.dataset.y, k.dataset.w];
+        Object.assign(k.style, { left: x + '%', top: y + '%', width: w + '%' });
+      });
+    }
+    placer();
+    smal.addEventListener('change', placer);
+
+    const klem = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const del = (p, fra, til) => klem((p - fra) / (til - fra)); // fremdrift inden for et interval
+    const blød = t => 1 - Math.pow(1 - t, 3);
+
+    function tegn(p) {
+      // 0–0.25: bogstaverne spredes som i logoet, så glider navnet op og væk
+      const spred = blød(del(p, 0, 0.22));
+      logo.style.setProperty('--sp', (0.04 + spred * 0.46).toFixed(3) + 'em');
+      const vaek = blød(del(p, 0.28, 0.48));
+      titel.style.opacity = 1 - vaek;
+      titel.style.transform = `translateY(${-vaek * 30}vh) scale(${1 - vaek * 0.25})`;
+      hint.style.opacity = 1 - del(p, 0, 0.08);
+
+      // 0.18–0.8: kortene lander ét ad gangen, bordet vipper bagover
+      kort.forEach((k, i) => {
+        const t = blød(del(p, 0.18 + i * 0.07, 0.48 + i * 0.07));
+        const fx = +k.dataset.fx * (1 - t), fy = +k.dataset.fy * (1 - t);
+        const r = +k.dataset.fr * (1 - t) + +k.dataset.r * t;
+        const z = 260 * (1 - t);
+        k.style.opacity = klem(t * 2.5);
+        k.style.transform = `translate3d(${fx}%, ${fy}%, ${z}px) rotate(${r}deg)`;
+      });
+      const vip = blød(del(p, 0.3, 0.85));
+      const op = blød(del(p, 0.8, 0.97)); // bordet rykker op og giver plads til afslutningen
+      flade.style.transform = `translateY(${-vip * 4 - op * 14}%) rotateX(${vip * 38}deg) scale(${1 - vip * 0.08 - op * 0.14})`;
+
+      // 0.82–1: afslutningen
+      const s = blød(del(p, 0.82, 0.97));
+      slut.style.opacity = s;
+      slut.style.transform = `translateY(${(1 - s) * 24}px)`;
+      slut.style.pointerEvents = s > 0.5 ? 'auto' : 'none';
+    }
+
+    function fremdrift() {
+      const r = rejse.getBoundingClientRect();
+      return klem(-r.top / (r.height - innerHeight));
+    }
+
+    let ventende = false;
+    function opdater() {
+      ventende = false;
+      tegn(fremdrift());
+      topbar.classList.toggle('lys', rejse.getBoundingClientRect().bottom < 80);
+    }
+
+    if (roligt) {
+      tegn(1);
+    } else {
+      addEventListener('scroll', () => { if (!ventende) { ventende = true; requestAnimationFrame(opdater); } }, { passive: true });
+      addEventListener('resize', opdater);
+      opdater();
+    }
+  </script>
+</body>
+</html>

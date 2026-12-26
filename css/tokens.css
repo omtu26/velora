@@ -1,0 +1,54 @@
+/* VELORA – designtokens
+   Alle farver er afledt af logoets sandfarve #BFA991.
+   Kontrast (WCAG) står ved hver kombination, der bruges til tekst. */
+
+:root {
+  /* Farver */
+  --sand:        #BFA991; /* logoets farve: flader, logo, store overskrifter i hvidt */
+  --sand-dyb:    #7A6652; /* knapper og links. Hvid tekst på den: 5,45:1 */
+  --sand-lys:    #E3D8C9; /* streger, rammer, rolige flader */
+  --linned:      #EFE7DC; /* sektioner og kort. Espresso-tekst: 12,2:1 */
+  --elfenben:    #F8F4EE; /* sidens baggrund. Espresso-tekst: 13,7:1 */
+  --hvid:        #FFFFFF; /* logoets bogstaver, papir i skabelonerne */
+  --espresso:    #2B2622; /* brødtekst og overskrifter */
+  --taupe:       #6B5D4F; /* sekundær tekst. På elfenben: 5,8:1 */
+
+  /* Roller (brug disse i komponenter frem for farvenavnene) */
+  --farve-baggrund:   var(--elfenben);
+  --farve-flade:      var(--linned);
+  --farve-tekst:      var(--espresso);
+  --farve-tekst-svag: var(--taupe);
+  --farve-accent:     var(--sand-dyb);
+  --farve-brand:      var(--sand);
+  --farve-streg:      var(--sand-lys);
+
+  /* Typografi */
+  --font-logo:    "Montserrat", "Helvetica Neue", Arial, sans-serif; /* som logoet */
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;     /* overskrifter */
+  --font-tekst:   "Montserrat", "Helvetica Neue", Arial, sans-serif;  /* brødtekst */
+
+  --spaerring-logo:  0.5em;  /* logoets brede bogstavafstand */
+  --spaerring-label: 0.22em; /* små versaler som labels og knapper */
+
+  --str-xs:   0.75rem;                       /* 12px */
+  --str-s:    0.875rem;                      /* 14px */
+  --str-m:    1rem;                          /* 16px */
+  --str-l:    1.25rem;                       /* 20px */
+  --str-xl:   clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --str-xxl:  clamp(2.5rem, 1.8rem + 3.2vw, 4.5rem);
+
+  /* Afstand */
+  --luft-1: 0.25rem;
+  --luft-2: 0.5rem;
+  --luft-3: 1rem;
+  --luft-4: 1.5rem;
+  --luft-5: 2.5rem;
+  --luft-6: 4rem;
+  --luft-7: 6.5rem;
+
+  /* Former */
+  --hjoerne:   2px;  /* næsten skarpe hjørner som papir */
+  --skygge:    0 1px 2px rgb(43 38 34 / 0.06), 0 12px 32px -12px rgb(43 38 34 / 0.18);
+  --bredde:    72rem;
+  --overgang:  180ms ease;
+}

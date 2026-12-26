@@ -1,0 +1,111 @@
+/* VELORA – grundstil og fælles komponenter */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--farve-baggrund);
+  color: var(--farve-tekst);
+  font-family: var(--font-tekst);
+  font-size: var(--str-m);
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 var(--luft-3);
+  text-wrap: balance;
+}
+h1 { font-size: var(--str-xxl); }
+h2 { font-size: var(--str-xl); }
+h3 { font-size: var(--str-l); font-weight: 500; }
+
+p { margin: 0 0 var(--luft-3); max-width: 62ch; }
+
+a { color: var(--farve-accent); text-underline-offset: 0.2em; }
+
+:focus-visible { outline: 2px solid var(--farve-accent); outline-offset: 3px; }
+
+/* Logo som tekst – samme udtryk som logofilen */
+.logo {
+  font-family: var(--font-logo);
+  font-weight: 600;
+  letter-spacing: var(--spaerring-logo);
+  text-transform: uppercase;
+  margin-right: calc(var(--spaerring-logo) * -1); /* opvejer spærringen efter sidste bogstav */
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Små versaler over overskrifter */
+.label {
+  display: inline-block;
+  font-size: var(--str-xs);
+  font-weight: 500;
+  letter-spacing: var(--spaerring-label);
+  text-transform: uppercase;
+  color: var(--farve-tekst-svag);
+  margin-bottom: var(--luft-3);
+}
+
+.beholder { width: min(100% - 2 * var(--luft-4), var(--bredde)); margin-inline: auto; }
+
+/* Knapper */
+.knap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--luft-2);
+  min-height: 48px;
+  padding: 0 var(--luft-5);
+  border: 1px solid var(--farve-accent);
+  border-radius: var(--hjoerne);
+  background: var(--farve-accent);
+  color: var(--hvid);
+  font: 500 var(--str-xs) / 1 var(--font-tekst);
+  letter-spacing: var(--spaerring-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--overgang), color var(--overgang), border-color var(--overgang);
+}
+.knap:hover { background: var(--espresso); border-color: var(--espresso); }
+
+.knap--kontur { background: transparent; color: var(--farve-tekst); border-color: var(--farve-tekst); }
+.knap--kontur:hover { background: var(--farve-tekst); color: var(--elfenben); }
+
+/* Formularfelter */
+.felt { display: grid; gap: var(--luft-2); }
+.felt label {
+  font-size: var(--str-xs);
+  font-weight: 500;
+  letter-spacing: var(--spaerring-label);
+  text-transform: uppercase;
+  color: var(--farve-tekst-svag);
+}
+.felt input, .felt select {
+  min-height: 48px;
+  padding: 0 var(--luft-3);
+  border: 1px solid var(--farve-streg);
+  border-radius: var(--hjoerne);
+  background: var(--hvid);
+  color: var(--farve-tekst);
+  font: inherit;
+  transition: border-color var(--overgang);
+}
+.felt input:focus { border-color: var(--farve-accent); outline: none; }
+
+/* Tynd skillelinje */
+.streg { border: 0; border-top: 1px solid var(--farve-streg); margin: var(--luft-6) 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

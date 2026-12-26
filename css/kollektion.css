@@ -1,0 +1,145 @@
+/* VELORA – kollektion, bestillingsproces og forespørgsel */
+
+.sektion-top { text-align: center; max-width: 46rem; margin: 0 auto var(--luft-6); }
+.sektion-top .label { display: block; margin-bottom: var(--luft-3); }
+.sektion-top h2 { font-weight: 300; font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1; margin: 0 0 var(--luft-4); }
+.sektion-top h2 em { color: var(--sand-dyb); }
+.sektion-top p { margin: 0 auto; color: var(--taupe); max-width: 36rem; }
+.sektion-top a { color: var(--sand-dyb); text-underline-offset: .2em; }
+
+/* ---------- Kollektion ---------- */
+.kollektion { padding: var(--luft-7) 0 var(--luft-6); }
+.vaerker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--luft-6) clamp(1.25rem, 2.6vw, 2.5rem); }
+.vaerk { display: flex; flex-direction: column; opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1.2s var(--blid); transition-delay: calc(var(--i, 0) * .12s); }
+.vaerk.vist { opacity: 1; transform: none; }
+.vaerk-scene { aspect-ratio: 4 / 5; box-shadow: 0 24px 50px -38px rgb(43 38 34 / .5), inset 0 0 0 1px rgb(43 38 34 / .05); }
+.vaerk-scene .produkt { transition: transform .8s var(--blid); }
+.vaerk:hover .vaerk-scene .produkt { transform: translateY(-4px); }
+.vaerk-info { display: flex; flex-direction: column; flex: 1; padding-top: var(--luft-4); }
+.vaerk-top { display: flex; justify-content: space-between; align-items: baseline; }
+.vaerk-nr { font: italic 400 1rem / 1 var(--font-display); color: var(--sand-dyb); }
+.vaerk h3 { margin: var(--luft-2) 0 var(--luft-2); font-weight: 400; font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1.1; }
+.vaerk-tekst { margin: 0 0 var(--luft-4); color: var(--taupe); font-size: var(--str-s); line-height: 1.7; }
+.vaerk-specs { margin: 0 0 var(--luft-4); border-top: 1px solid var(--farve-streg); }
+.vaerk-specs div { display: flex; justify-content: space-between; gap: var(--luft-3); padding: 10px 0; border-bottom: 1px solid var(--farve-streg); }
+.vaerk-specs dt { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--taupe); align-self: center; }
+.vaerk-specs dd { margin: 0; font: 400 1.05rem / 1.3 var(--font-display); color: var(--espresso); text-align: right; }
+.vaerk-knap {
+  margin-top: auto; align-self: flex-start;
+  min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer;
+  font: 500 11px / 1 var(--font-tekst); letter-spacing: .22em; text-transform: uppercase; color: var(--espresso);
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.vaerk-knap::after { content: ""; width: 28px; height: 1px; background: currentColor; transition: width var(--overgang); }
+.vaerk-knap:hover::after { width: 44px; }
+.vaerk-knap:hover { color: var(--sand-dyb); }
+
+.bunden {
+  margin-top: var(--luft-6); padding: var(--luft-5);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--luft-4); flex-wrap: wrap;
+  border: 1px solid var(--farve-streg); background: rgb(255 255 255 / .45);
+}
+.bunden p { margin: 0; font: italic 300 clamp(1.3rem, 2.2vw, 1.75rem) / 1.3 var(--font-display); color: var(--espresso); max-width: none; }
+.bunden p span { display: block; font: 400 var(--str-s) / 1.6 var(--font-tekst); font-style: normal; color: var(--taupe); margin-top: 4px; }
+
+/* ---------- Bestillingsproces (vandret banner) ---------- */
+.proces { background: var(--espresso); color: var(--elfenben); padding: var(--luft-7) 0; margin: var(--luft-6) 0 0; }
+.proces .sektion-top h2 { color: var(--elfenben); }
+.proces .sektion-top h2 em { color: var(--sand); }
+.proces .sektion-top .label { color: var(--sand); }
+.proces .sektion-top p { color: rgb(248 244 238 / .72); }
+.trin { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--luft-4); position: relative; counter-reset: trin; }
+.trin::before { /* tynd linje gennem illustrationerne */
+  content: ""; position: absolute; left: 10%; right: 10%; top: 48px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(191 169 145 / .55) 8%, rgb(191 169 145 / .55) 92%, transparent);
+  transform: scaleX(0); transform-origin: left; transition: transform 2s var(--blid);
+}
+.trin.vist::before { transform: scaleX(1); }
+.trin li { text-align: center; counter-increment: trin; opacity: 0; transform: translateY(16px); transition: opacity .9s ease, transform 1s var(--blid); }
+.trin.vist li { opacity: 1; transform: none; }
+.trin li:nth-child(2) { transition-delay: .15s; } .trin li:nth-child(3) { transition-delay: .3s; }
+.trin li:nth-child(4) { transition-delay: .45s; } .trin li:nth-child(5) { transition-delay: .6s; }
+.trin-ikon { position: relative; width: 96px; height: 96px; margin: 0 auto var(--luft-4); border-radius: 50%; background: var(--espresso); border: 1px solid rgb(191 169 145 / .45); display: grid; place-items: center; }
+.trin-ikon svg { width: 52px; height: 52px; fill: none; stroke: var(--sand); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.trin-ikon::after { content: counter(trin, decimal-leading-zero); position: absolute; top: -6px; right: -6px; width: 30px; height: 30px; border-radius: 50%; background: var(--sand); color: var(--espresso); display: grid; place-items: center; font: 500 10px / 1 var(--font-tekst); letter-spacing: .05em; }
+.trin h3 { margin: 0 0 var(--luft-2); font-weight: 400; font-size: 1.4rem; color: var(--elfenben); }
+.trin p { margin: 0 auto; font-size: var(--str-s); line-height: 1.65; color: rgb(248 244 238 / .72); max-width: 15rem; }
+
+/* ---------- Forespørgsel ---------- */
+.forespoergsel { padding: var(--luft-7) 0; }
+.f-form { max-width: 52rem; margin: 0 auto; display: grid; gap: var(--luft-5); padding: clamp(1.5rem, 4vw, 3.5rem); background: rgb(255 255 255 / .6); border: 1px solid var(--farve-streg); }
+.f-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--luft-3); }
+.f-form fieldset[hidden], .f-form [hidden] { display: none; }
+.f-form legend { padding: 0; margin-bottom: var(--luft-3); font: 400 1.5rem / 1.2 var(--font-display); color: var(--espresso); }
+.f-gitter { display: grid; grid-template-columns: 1fr 1fr; gap: var(--luft-3) var(--luft-4); }
+.f-gitter .hel { grid-column: 1 / -1; }
+.f-form .felt select, .f-form .felt textarea {
+  min-height: 48px; padding: 0 var(--luft-3); border: 1px solid var(--farve-streg); border-radius: var(--hjoerne);
+  background: var(--hvid); font: inherit; color: var(--farve-tekst); width: 100%;
+}
+.f-form .felt textarea { padding: var(--luft-2) var(--luft-3); min-height: 110px; resize: vertical; }
+.f-form .felt select:focus, .f-form .felt textarea:focus { border-color: var(--farve-accent); outline: none; }
+.f-hjaelp { font-size: var(--str-xs); color: var(--taupe); margin: 2px 0 0; }
+.f-hjaelp.fejl { color: #8A3B2E; }
+.valgt-design { font: italic 400 1.05rem / 1.4 var(--font-display); color: var(--sand-dyb); margin: 0; }
+
+.type-valg { display: grid; grid-template-columns: 1fr 1fr; gap: var(--luft-3); }
+.type-valg label { position: relative; cursor: pointer; }
+.type-valg input { position: absolute; opacity: 0; pointer-events: none; }
+.type-valg span { display: block; height: 100%; padding: var(--luft-4); border: 1px solid var(--farve-streg); background: var(--hvid); transition: border-color var(--overgang), box-shadow var(--overgang); }
+.type-valg b { display: block; font: 400 1.3rem / 1.2 var(--font-display); color: var(--espresso); margin-bottom: 4px; }
+.type-valg small { font-size: var(--str-xs); color: var(--taupe); line-height: 1.5; }
+.type-valg label:hover span { border-color: var(--sand-dyb); }
+.type-valg input:checked + span { border-color: var(--espresso); box-shadow: inset 0 0 0 1px var(--espresso); }
+.type-valg input:focus-visible + span { outline: 2px solid var(--farve-accent); outline-offset: 2px; }
+
+.f-upload { display: flex; align-items: center; gap: var(--luft-3); flex-wrap: wrap; }
+.f-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.f-upload .knap { min-height: 44px; }
+.f-upload input:focus-visible + .knap { outline: 2px solid var(--farve-accent); outline-offset: 2px; }
+.f-send { display: flex; align-items: center; gap: var(--luft-4); flex-wrap: wrap; }
+.f-send .knap { min-height: 52px; padding: 0 var(--luft-5); cursor: pointer; }
+.f-status { margin: 0; font-size: var(--str-s); color: var(--sand-dyb); }
+.f-skjult { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.fod { text-align: center; padding: var(--luft-6) 0; border-top: 1px solid var(--farve-streg); }
+.fod .logo { color: var(--brun, var(--espresso)); }
+.fod p { margin: var(--luft-2) auto 0; font: italic 300 1.05rem / 1.4 var(--font-display); color: var(--taupe); }
+
+@media (max-width: 1000px) {
+  .vaerker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vaerk { transition-delay: 0s; }
+}
+@media (max-width: 860px) {
+  /* Banneret bliver vandret scroll på små skærme */
+  .trin { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--luft-4); padding: 8px var(--luft-4) var(--luft-3); margin: 0 calc(var(--luft-4) * -1); scrollbar-width: none; }
+  .trin::-webkit-scrollbar { display: none; }
+  .trin::before { display: none; }
+  .trin li { flex: 0 0 72%; scroll-snap-align: center; }
+}
+@media (max-width: 640px) {
+  .vaerker { grid-template-columns: minmax(0, 1fr); }
+  .f-gitter, .type-valg { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vaerk, .trin li, .trin::before { opacity: 1; transform: none; transition: none; }
+}
+#kollektion, #proces, #forespoergsel { scroll-margin-top: calc(var(--bar, 72px) + 8px); }
+
+/* Billeder af tidligere arbejde */
+.vaerk-scene { position: relative; overflow: hidden; border-radius: 4px; background: #F7F6F3; }
+.vaerk-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--blid); }
+.vaerk:hover .vaerk-foto img { transform: scale(1.03); }
+
+/* Sjette felt: design fra bunden */
+.egen-flade {
+  aspect-ratio: 4 / 5; padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--luft-3);
+  border: 1px solid var(--farve-streg); border-radius: 4px; background: rgb(255 255 255 / .45);
+}
+.egen-flade p { margin: 0; font: italic 300 clamp(1.8rem, 2.8vw, 2.4rem) / 1.1 var(--font-display); color: var(--espresso); }
+.egen-tekst { color: var(--taupe); font-size: var(--str-s); line-height: 1.7; margin-bottom: var(--luft-2); }
+.trin { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.trin li:nth-child(6) { transition-delay: .75s; }
+.trin h3 { font-size: 1.3rem; }
+@media (max-width: 640px) { .egen-flade { aspect-ratio: auto; min-height: 320px; } }

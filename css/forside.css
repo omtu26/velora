@@ -1,0 +1,86 @@
+/* VELORA – forsidens fælles dele: topbjælke, hero og papirprodukter (tegnet i CSS, indtil der er fotos) */
+
+/* Topbjælke */
+.topbar { position: relative; z-index: 10; padding: var(--luft-4) 0; }
+.topbar .beholder { display: flex; align-items: center; justify-content: space-between; gap: var(--luft-4); }
+.topbar .logo { font-size: var(--str-s); }
+.topbar nav { display: flex; gap: var(--luft-5); }
+.topbar nav a {
+  color: var(--farve-tekst);
+  text-decoration: none;
+  font-size: var(--str-xs);
+  font-weight: 500;
+  letter-spacing: var(--spaerring-label);
+  text-transform: uppercase;
+}
+.topbar nav a:hover { color: var(--farve-accent); }
+@media (max-width: 640px) { .topbar nav { display: none; } }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--luft-6); align-items: center; min-height: calc(100svh - 6rem); padding: var(--luft-5) 0 var(--luft-7); }
+.hero h1 { margin-bottom: var(--luft-4); }
+.hero p { color: var(--farve-tekst-svag); font-size: 1.05rem; margin-bottom: var(--luft-5); }
+.hero .knapper { display: flex; flex-wrap: wrap; gap: var(--luft-3); }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; min-height: 0; } }
+
+/* Papir */
+.papir {
+  background: var(--hvid);
+  box-shadow: var(--skygge);
+  position: relative;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--espresso);
+}
+.papir--ramme::before { content: ""; position: absolute; inset: 8px; border: 1px solid var(--sand); pointer-events: none; }
+
+.papir .navn {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.6em;
+  line-height: 1.1;
+  margin: 0;
+  max-width: none;
+  color: inherit; /* ellers arves .hero p's svage farve */
+}
+.papir .lille {
+  font-size: 0.45em;
+  letter-spacing: var(--spaerring-label);
+  text-transform: uppercase;
+  color: var(--sand-dyb);
+  margin-top: 0.8em;
+}
+
+.papir--bordkort { aspect-ratio: 3 / 2; padding: 1em; }
+.papir--menu { aspect-ratio: 5 / 8; padding: 1.4em 1em; align-content: start; gap: 0.5em; }
+.papir--menu .overskrift { font-family: var(--font-display); font-size: 1.3em; margin: 0.4em 0 0.6em; }
+.papir--menu .linje { font-family: var(--font-display); font-size: 0.62em; line-height: 1.5; color: var(--taupe); }
+.papir--menu .prik { width: 4px; height: 4px; border-radius: 50%; background: var(--sand); margin: 0.6em auto; }
+.papir--skilt { aspect-ratio: 3 / 4; padding: 1.4em; background: var(--linned); }
+.papir--skilt .stor { font-family: var(--font-display); font-size: 1.5em; line-height: 1.1; }
+.papir--skilt .lille { color: var(--taupe); }
+
+/* Skifter mellem udkastene (kun mens vi vælger) */
+.udkast-skift {
+  position: fixed; right: 16px; bottom: 16px; z-index: 100;
+  display: flex; align-items: center; gap: 4px;
+  padding: 6px 6px 6px 14px;
+  background: rgb(43 38 34 / 0.88);
+  backdrop-filter: blur(6px);
+  color: var(--elfenben);
+  border-radius: 999px;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.udkast-skift a {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  color: var(--elfenben); text-decoration: none; font-weight: 600;
+}
+.udkast-skift a[aria-current] { background: var(--sand); color: var(--espresso); }
+.udkast-skift a:hover:not([aria-current]) { background: rgb(255 255 255 / 0.12); }
+
+/* Gradvis fremtoning */
+.frem { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.7,.2,1); }
+.frem.vist { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .frem { opacity: 1; transform: none; } }

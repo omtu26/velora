@@ -1,0 +1,247 @@
+/* VELORA – designeren */
+
+.design {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 5rem); align-items: start;
+  padding: var(--luft-6) 0 var(--luft-7);
+}
+.design-tekst h1 { font-weight: 300; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; margin-bottom: var(--luft-3); }
+.design-tekst h1 em { color: var(--sand-dyb); }
+.design-tekst > p { color: var(--taupe); margin-bottom: var(--luft-5); }
+
+/* Kategorier */
+.faner { display: flex; flex-wrap: wrap; gap: var(--luft-2); margin-bottom: var(--luft-5); }
+.faner button {
+  min-height: 44px; padding: 0 var(--luft-4);
+  border: 1px solid var(--farve-streg); border-radius: 999px; background: rgb(255 255 255 / .6);
+  font: 500 11px / 1 var(--font-tekst); letter-spacing: .16em; text-transform: uppercase; color: var(--espresso);
+  cursor: pointer; transition: background var(--overgang), border-color var(--overgang), color var(--overgang);
+}
+.faner button:hover { border-color: var(--sand-dyb); }
+.faner button[aria-selected="true"] { background: var(--espresso); border-color: var(--espresso); color: var(--elfenben); }
+
+/* Valg */
+.valg { display: grid; gap: var(--luft-4); }
+.valg fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--luft-2); min-width: 0; }
+.valg fieldset[hidden] { display: none; }
+.valg legend { padding: 0; margin-bottom: var(--luft-2); font-size: var(--str-xs); font-weight: 500; letter-spacing: var(--spaerring-label); text-transform: uppercase; color: var(--farve-tekst-svag); }
+.felter { display: grid; grid-template-columns: 1fr 1fr; gap: var(--luft-3); }
+.felter .lang { grid-column: 1 / -1; }
+.felt textarea { min-height: 84px; padding: var(--luft-2) var(--luft-3); border: 1px solid var(--farve-streg); border-radius: var(--hjoerne); background: var(--hvid); font: inherit; color: var(--farve-tekst); resize: vertical; }
+.felt textarea:focus { border-color: var(--farve-accent); outline: none; }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--luft-2); }
+.chips label { position: relative; cursor: pointer; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 var(--luft-3);
+  border: 1px solid var(--farve-streg); border-radius: var(--hjoerne); background: rgb(255 255 255 / .7);
+  font-size: var(--str-s); color: var(--espresso);
+  transition: border-color var(--overgang), background var(--overgang);
+}
+.chips label:hover span { border-color: var(--sand-dyb); }
+.chips input:checked + span { border-color: var(--espresso); background: var(--hvid); box-shadow: inset 0 0 0 1px var(--espresso); }
+.chips input:focus-visible + span { outline: 2px solid var(--farve-accent); outline-offset: 2px; }
+.ikon-staaende, .ikon-liggende { display: inline-block; border: 1.5px solid currentColor; border-radius: 1px; opacity: .7; }
+.ikon-staaende { width: 10px; height: 14px; }
+.ikon-liggende { width: 14px; height: 10px; }
+.prik-hvid, .prik-trae, .prik-linned { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgb(43 38 34 / .2); }
+.prik-hvid { background: #FBFBF9; } .prik-trae { background: #D9C2A0; } .prik-linned { background: #DCCDB8; }
+.anbefaling { margin: var(--luft-1) 0 0; font-size: var(--str-xs); color: var(--sand-dyb); letter-spacing: .02em; }
+
+.upload { display: flex; align-items: center; gap: var(--luft-3); flex-wrap: wrap; }
+.upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.upload .knap { min-height: 44px; padding: 0 var(--luft-4); }
+.upload small { color: var(--taupe); font-size: var(--str-xs); }
+.upload .fejl { color: #8A3B2E; }
+.fjern { background: none; border: 0; padding: 0 var(--luft-2); min-height: 44px; cursor: pointer; color: var(--sand-dyb); font: inherit; font-size: var(--str-s); text-decoration: underline; text-underline-offset: .2em; }
+
+.opsummering { margin-top: var(--luft-5); padding: var(--luft-4); background: rgb(255 255 255 / .65); border: 1px solid var(--farve-streg); display: grid; gap: var(--luft-3); }
+.opsummering p { margin: 0; font-size: var(--str-s); color: var(--taupe); }
+.opsummering b { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; color: var(--espresso); display: block; }
+
+/* ---------- Bordet ---------- */
+.design-scene { position: sticky; top: calc(var(--bar, 72px) + 20px); }
+.scene5 {
+  position: relative; aspect-ratio: 1 / 1.08; overflow: hidden;
+  display: grid; place-items: center;
+  border-radius: 4px;
+  box-shadow: 0 30px 60px -40px rgb(43 38 34 / .45), inset 0 0 0 1px rgb(43 38 34 / .05);
+  transition: background .4s ease;
+}
+.scene5[data-underlag="hvid"] {
+  background:
+    radial-gradient(90% 70% at 40% 30%, rgb(255 255 255 / .9), transparent 70%),
+    repeating-linear-gradient(0deg, rgb(43 38 34 / .018) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(43 38 34 / .018) 0 1px, transparent 1px 3px),
+    #F7F6F3;
+}
+.scene5[data-underlag="trae"] {
+  background:
+    radial-gradient(90% 70% at 40% 30%, rgb(255 255 255 / .35), transparent 70%),
+    repeating-linear-gradient(90deg, rgb(120 84 50 / .06) 0 2px, transparent 2px 9px, rgb(120 84 50 / .04) 9px 10px, transparent 10px 23px),
+    linear-gradient(90deg, #E2CBA8, #D8BE98 40%, #E5D0AF 70%, #D9C19C);
+}
+.scene5[data-underlag="linned"] {
+  background:
+    radial-gradient(90% 70% at 40% 30%, rgb(255 255 255 / .35), transparent 70%),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / .18) 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(90deg, rgb(43 38 34 / .05) 0 1px, transparent 1px 2px),
+    #DCCDB8;
+}
+.underlag { position: absolute; z-index: 5; left: 12px; bottom: 12px; }
+.underlag .chips span { min-height: 36px; padding: 0 12px; font-size: 12px; background: rgb(255 255 255 / .85); backdrop-filter: blur(4px); }
+.maal { text-align: center; margin: var(--luft-3) 0 0; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--taupe); }
+.produkt { position: relative; z-index: 1; display: grid; place-items: center; transition: opacity .2s ease; }
+.produkt.skifter { opacity: 0; }
+
+/* ---------- Papir ---------- */
+.papir-holder { position: relative; }
+.ark5 {
+  position: relative; z-index: 1; overflow: hidden;
+  background: #FFFFFF; color: #2B2622;
+  container-type: size;
+  transition: width .45s var(--blid, ease), height .45s var(--blid, ease);
+}
+.gsm-220 { box-shadow: 0 0 0 .5px rgb(43 38 34 / .05), 0 1px 0 #E7E2DA, 0 12px 26px -16px rgb(43 38 34 / .45); }
+.gsm-250 { box-shadow: 0 0 0 .5px rgb(43 38 34 / .06), 0 1px 0 #E5DFD6, 0 1.8px 0 #DDD6CB, 0 14px 28px -16px rgb(43 38 34 / .45); }
+.gsm-300 { box-shadow: 0 0 0 .5px rgb(43 38 34 / .07), 0 1px 0 #E3DDD4, 0 2.8px 0 #D6CEC2, 0 16px 32px -16px rgb(43 38 34 / .5); }
+.gsm-foto { box-shadow: 0 0 0 .5px rgb(43 38 34 / .1), 0 1px 0 #DCDCDC, 0 12px 26px -14px rgb(43 38 34 / .5); filter: saturate(1.08) contrast(1.03); }
+.glans5 { position: absolute; inset: 0; z-index: 9; pointer-events: none; background: linear-gradient(115deg, transparent 28%, rgb(255 255 255 / .22) 44%, transparent 58%); mix-blend-mode: screen; }
+.ramme-linje { position: absolute; inset: 5cqmin; border: 1px solid rgb(191 169 145 / .8); pointer-events: none; }
+.foto-tom { font-size: 3.4cqmin; letter-spacing: .2em; text-transform: uppercase; color: var(--taupe); }
+
+/* Klassisk */
+.kl-ind { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6cqw; padding: 10cqmin; }
+.kl-foto { flex: none; width: 46cqmin; height: 46cqmin; border-radius: 50%; background: #EFE7DC center / cover no-repeat; display: grid; place-items: center; box-shadow: 0 0 0 1.5cqmin #fff, 0 0 0 calc(1.5cqmin + 1px) rgb(191 169 145 / .8); }
+.kl-tekst { display: grid; gap: 2cqmin; text-align: center; min-width: 0; }
+.kl-navn { margin: 0; font: italic 400 15cqmin / 1.05 var(--font-display); overflow-wrap: anywhere; max-width: none; }
+.kl-bord { font-size: 4.6cqmin; letter-spacing: .24em; text-transform: uppercase; color: var(--sand-dyb); }
+
+/* Kına hatırası */
+.akvarel { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kina-ind { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18cqh 12cqw; gap: 3cqh; }
+.kina-titel { margin: 0; font: 400 11cqmin / 1 "Great Vibes", var(--font-display); color: #6E3A2E; max-width: none; }
+.kina-perler { display: flex; gap: 7cqmin; margin: 1cqh 0; }
+.perle-fri { width: 4.4cqmin; height: 4.4cqmin; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 14%, #F4EEE5 32%, #D9CCBA 72%, #BBAA94); box-shadow: 0 .4cqmin .6cqmin rgb(43 38 34 / .35); }
+.kina-citat { margin: 0; font: 400 4.7cqmin / 1.35 var(--font-display); color: #3E302A; max-width: 82%; }
+.kina-under { margin: 0; font: 400 3.5cqmin / 1.3 var(--font-display); color: #5B4A41; }
+.kina-dato { margin: 1cqh 0 0; font: 400 4cqmin / 1 var(--font-display); color: #3E302A; letter-spacing: .04em; }
+
+/* Henna-velkomst */
+.sk-henna { background: #3A1518; color: #F4EAE0; }
+.taeppe-svg { position: absolute; inset: 0; }
+.henna-ind { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; padding: 7cqh 8cqw 9cqh; text-shadow: 0 1px 6px rgb(0 0 0 / .45); }
+.henna-over { margin: 0; font: 300 8.5cqmin / 1.05 var(--font-display); max-width: 86%; }
+.henna-navne { margin: 0; font: 400 13cqmin / 1 "Great Vibes", var(--font-display); max-width: none; white-space: nowrap; }
+.henna-navne .og { font-family: "Great Vibes", var(--font-display); font-style: normal; color: inherit; font-size: 1em; }
+.henna-dato { margin: 0; font: 400 6cqmin / 1 var(--font-display); letter-spacing: .02em; }
+
+/* Bryllup med foto */
+.sk-bryllup p { position: absolute; margin: 0; max-width: none; font-family: var(--font-display); color: #1F1B18; white-space: nowrap; }
+.br-over { top: 8cqh; left: 0; right: 0; text-align: center; font-size: 4.4cqmin; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+.br-navn1 { top: 16cqh; left: 50%; translate: -50% 0; font-size: 10cqmin; font-weight: 500; text-transform: uppercase; letter-spacing: .03em; }
+.br-og { top: 29cqh; left: 58%; font-size: 9cqmin; }
+.br-navn2 { top: 39cqh; right: 10cqw; font-size: 10cqmin; font-weight: 500; text-transform: uppercase; letter-spacing: .03em; }
+.br-foto { position: absolute; left: 6cqw; bottom: 8cqh; width: 50cqw; height: 54cqh; background: center bottom / contain no-repeat; display: grid; place-items: center; }
+.br-foto:not([style*="background-image"]) { border: 1px dashed rgb(43 38 34 / .25); }
+.br-dato { right: 8cqw; bottom: 7cqh; font-size: 6.4cqmin; }
+
+/* Blonde */
+.blonde-ramme { /* blonderamme bag kortet: hullet mønster med takket kant */
+  position: absolute; z-index: 0;
+  background: radial-gradient(circle, transparent 0 26%, #F6F1E8 33%) 0 0 / calc(var(--s) * .5) calc(var(--s) * .5);
+  -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat, radial-gradient(circle closest-side, #000 96%, transparent) 0 0 / var(--s) var(--s) round;
+          mask: linear-gradient(#000 0 0) center / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat, radial-gradient(circle closest-side, #000 96%, transparent) 0 0 / var(--s) var(--s) round;
+  filter: drop-shadow(0 1px 1.5px rgb(43 38 34 / .35));
+}
+.blonde-baand {
+  position: absolute; left: 0; right: 0;
+  background:
+    radial-gradient(circle, transparent 0 24%, #FFFDF8 30%) 0 0 / calc(var(--bh) * .42) calc(var(--bh) * .42),
+    radial-gradient(circle, transparent 0 30%, #FFFDF8 36%) calc(var(--bh) * .21) calc(var(--bh) * .21) / calc(var(--bh) * .42) calc(var(--bh) * .42);
+  -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% 62% no-repeat, radial-gradient(circle at 50% 0, #000 66%, transparent 69%) 0 100% / calc(var(--bh) * .55) 60% repeat-x;
+          mask: linear-gradient(#000, #000) 0 0 / 100% 62% no-repeat, radial-gradient(circle at 50% 0, #000 66%, transparent 69%) 0 100% / calc(var(--bh) * .55) 60% repeat-x;
+  filter: drop-shadow(0 1px .5px rgb(43 38 34 / .28));
+}
+.blonde-bue { position: absolute; border-radius: 50%; background: radial-gradient(circle at 50% 40%, transparent 0 28%, #FFFDF8 32%); box-shadow: 0 .5px 1px rgb(43 38 34 / .3); translate: -50% -50%; }
+
+/* Perler */
+.perle { position: absolute; z-index: 4; border-radius: 50%; translate: -50% -50%;
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0 12%, #F6F0E7 30%, #DCCFBC 70%, #BDAE99 100%);
+  box-shadow: 0 1px 1.5px rgb(43 38 34 / .35); }
+.perlerose { /* perle formet som en lille rose */
+  background:
+    repeating-conic-gradient(from 20deg, rgb(140 120 95 / .16) 0 14deg, transparent 14deg 45deg),
+    radial-gradient(circle at 50% 50%, #FFFFFF 0 10%, #EFE8DE 12% 18%, #FFFFFF 20% 34%, #E8E0D4 36% 40%, #FDFBF8 42% 62%, #DDD2C3 64% 70%, #F7F3EE 72%);
+}
+
+/* ---------- Forlovelsesfad: spejl ---------- */
+.spejl {
+  position: relative; border-radius: 50%; container-type: size;
+  background: linear-gradient(155deg, #F6F7F8 0%, #DADDE1 30%, #FCFCFD 48%, #C8CCD1 66%, #EEF0F2 85%, #D6D9DD 100%);
+  box-shadow: 0 26px 50px -24px rgb(43 38 34 / .55), inset 0 0 0 2px rgb(255 255 255 / .8), inset 0 0 18px rgb(43 38 34 / .12);
+}
+.spejl-glans { position: absolute; inset: 8%; border-radius: 50%; background: linear-gradient(120deg, transparent 35%, rgb(255 255 255 / .7) 48%, transparent 60%); pointer-events: none; }
+.spejl-tekst { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqmin; padding-top: 14cqh; text-align: center; }
+.spejl-navne { margin: 0; max-width: 80%; font: 500 8cqmin / 1.1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: #B39264; text-shadow: 0 1px 0 rgb(255 255 255 / .6); }
+.spejl-dato { margin: 0; font: 400 4.8cqmin / 1 var(--font-display); letter-spacing: .08em; color: #B39264; }
+.aesker { position: absolute; top: 18cqh; right: 17cqw; display: flex; gap: 4cqmin; z-index: 3; }
+.aeske-ring {
+  width: 15cqmin; height: 15cqmin; border-radius: 22%;
+  display: grid; place-items: center;
+  background: radial-gradient(70% 60% at 40% 30%, #F4F4F3, #D8D7D4);
+  box-shadow: 0 1.4cqmin 1.6cqmin -.6cqmin rgb(43 38 34 / .45), inset 0 -1cqmin 1.2cqmin rgb(0 0 0 / .08);
+  font: 400 10cqmin / 1 "Great Vibes", var(--font-display); color: #B39264;
+}
+.roser { position: absolute; z-index: 5; left: 6%; top: 3%; width: 40%; height: 30%; }
+.rose {
+  position: absolute; width: 19cqmin; height: 19cqmin; border-radius: 46% 54% 50% 50%;
+  background:
+    radial-gradient(circle at 52% 48%, #E9E1D5 0 6%, transparent 7%),
+    conic-gradient(from 10deg at 52% 48%, #FFFFFF, #EEE7DC 12%, #FFFFFF 22%, #F1EBE2 34%, #FFFFFF 46%, #ECE4D8 60%, #FFFFFF 72%, #EFE8DE 86%, #FFFFFF),
+    #FFFFFF;
+  box-shadow: 0 1.5cqmin 2.5cqmin -1cqmin rgb(43 38 34 / .4), inset 0 0 1.4cqmin rgb(180 165 145 / .35);
+}
+.rose::before, .rose::after { content: ""; position: absolute; border-radius: 50% 50% 46% 54%; }
+.rose::before { inset: 18%; background: conic-gradient(from 80deg, #FFFFFF, #EAE2D6 18%, #FFFFFF 36%, #EDE6DB 58%, #FFFFFF 78%, #E8E0D3); box-shadow: 0 0 .8cqmin rgb(150 130 105 / .3); rotate: 35deg; }
+.rose::after { inset: 36%; background: radial-gradient(circle at 40% 40%, #FFFFFF, #E4DBCD); box-shadow: 0 0 .6cqmin rgb(150 130 105 / .35); }
+
+/* ---------- Ringbånd ---------- */
+.baand-holder { display: flex; flex-direction: column; rotate: -32deg; }
+.satin {
+  position: relative; width: 135%; margin-left: -18%;
+  display: flex; align-items: center; justify-content: center; gap: calc(var(--b) * 1.6);
+  background: linear-gradient(180deg, #C6B09A 0%, #DDCCB8 38%, #E6D8C6 50%, #CDB8A2 78%, #BFA88F 100%);
+  box-shadow: 0 6px 12px -8px rgb(43 38 34 / .55), inset 0 1px 0 rgb(255 255 255 / .35), inset 0 -1px 0 rgb(43 38 34 / .12);
+}
+.satin::before, .satin::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: rgb(150 128 104 / .5); }
+.satin::before { top: 6%; } .satin::after { bottom: 6%; }
+.satin-dato { font: 500 calc(var(--b) * .5) / 1 var(--font-display); color: #1E1A17; letter-spacing: .06em; white-space: nowrap; }
+.satin-navn { font: 700 calc(var(--b) * .7) / 1 "Dancing Script", cursive; color: #1E1A17; white-space: nowrap; }
+
+/* ---------- Hennagave: æske ---------- */
+.aeske { position: relative; display: grid; place-items: center; background: linear-gradient(135deg, #8A735D, #6E5A47); box-shadow: 0 20px 40px -18px rgb(43 38 34 / .6), inset 0 0 0 1px rgb(255 255 255 / .12); border-radius: 3px; }
+.aeske .baand-v, .aeske .baand-h { position: absolute; }
+.aeske .baand-v { top: 0; bottom: 0; left: 50%; width: 9%; translate: -50% 0; background: linear-gradient(90deg, #C9B08F, #EADBC2, #C9B08F); }
+.aeske .baand-h { left: 0; right: 0; top: 50%; height: 9%; translate: 0 -50%; background: linear-gradient(180deg, #C9B08F, #EADBC2, #C9B08F); }
+.maerke { position: relative; z-index: 1; border-radius: 50%; background: #FFFFFF; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2cqmin; text-align: center; color: var(--espresso); padding: 12%; }
+.maerke-foto { width: 30cqmin; height: 30cqmin; border-radius: 50%; background: #EFE7DC center / cover no-repeat; display: grid; place-items: center; }
+.maerke-navn { margin: 0; font: italic 400 20cqmin / 1 var(--font-display); max-width: none; overflow-wrap: anywhere; }
+.maerke-tekst { font-size: 7cqmin; letter-spacing: .18em; text-transform: uppercase; color: var(--sand-dyb); }
+
+/* ---------- Bryllupsgave: krukke ---------- */
+.gave { position: relative; display: flex; align-items: flex-end; justify-content: center; }
+.gave .krukke { position: relative; border-radius: 10% 10% 14% 14% / 6% 6% 10% 10%; background: linear-gradient(90deg, rgb(255 255 255 / .55), rgb(255 255 255 / .15) 30%, rgb(255 255 255 / .05) 60%, rgb(255 255 255 / .4)), #E7DCCB; box-shadow: 0 22px 40px -20px rgb(43 38 34 / .5), inset 0 0 0 1px rgb(255 255 255 / .6); }
+.gave .laag { position: absolute; left: -4%; right: -4%; top: -9%; height: 12%; border-radius: 4px; background: linear-gradient(180deg, #CDB693, #A88E6E); box-shadow: 0 2px 4px rgb(43 38 34 / .3); }
+.gave .sloejfe { position: absolute; left: 0; right: 0; top: 12%; height: 6%; background: linear-gradient(180deg, #C9B08F, #EADBC2, #C9B08F); }
+.gave .snor { position: absolute; width: 1px; background: #B49C80; }
+.gave .haenger { position: absolute; transform-origin: 50% 0; rotate: -6deg; }
+
+@media (max-width: 900px) {
+  .design { grid-template-columns: minmax(0, 1fr); }
+  .felter { grid-template-columns: minmax(0, 1fr); }
+  .design-scene { position: relative; top: 0; order: -1; }
+}
+@media (prefers-reduced-motion: reduce) { .ark5, .produkt, .scene5 { transition: none; } }

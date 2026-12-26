@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!-- PARKERET: hele skabelon-designeren (kategorier, skabeloner, formater, retning, papir, tilbehør, underlag).
+     Bruger css/designer.css og js/designer.js. Tages i brug senere. -->
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELORA – designer med skabeloner (parkeret)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/forside.css">
+  <link rel="stylesheet" href="css/designer.css">
+  <style>
+    :root { --blid: cubic-bezier(.22, 1, .36, 1); --tung: cubic-bezier(.76, 0, .24, 1); --bar: 72px; --brun: #5E4B3C; }
+
+    /* Papiret som baggrund på hele siden (ligger fast, mens man scroller) */
+    body { background: var(--elfenben); }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1;
+      background: url("assets/papir-tekstur.png") center / cover no-repeat;
+    }
+
+    /* ---------- Navnet, der bliver til logoet ---------- */
+    .stort-navn {
+      position: fixed; z-index: 30; left: 50%; top: 50%;
+      margin: 0; font-size: clamp(2.2rem, 7vw, 6.2rem);
+      color: var(--brun); text-decoration: none; /* mild mørkebrun */
+      transform-origin: 50% 50%;
+      will-change: transform;
+      white-space: nowrap;
+    }
+    .stort-navn span { display: inline-block; opacity: 0; filter: blur(8px); transition: opacity 1.6s ease, filter 1.6s ease; }
+    .klar .stort-navn span { opacity: 1; filter: none; }
+
+    .tagline7 {
+      position: fixed; z-index: 30; left: 0; right: 0; top: calc(50% + clamp(2.6rem, 6vw, 5rem));
+      text-align: center; margin: 0; max-width: none;
+      font: italic 300 clamp(1.05rem, 1.8vw, 1.35rem) / 1.3 var(--font-display); color: var(--taupe);
+      opacity: 0; transition: opacity 1.4s ease 1.2s;
+    }
+    .klar .tagline7 { opacity: var(--vis, 1); transition-delay: 0s; }
+    body:not(.klar) .tagline7 { transition-delay: 1.2s; }
+
+    .hint7 {
+      position: fixed; z-index: 30; left: 50%; bottom: 4.5vh; translate: -50% 0;
+      display: grid; justify-items: center; gap: 12px;
+      font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: var(--taupe);
+      opacity: 0; transition: opacity 1.2s ease 2s;
+      pointer-events: none;
+    }
+    .hint7 i { width: 1px; height: 44px; background: var(--sand-dyb); transform-origin: top; animation: dryp 2.2s ease-in-out infinite; }
+    @keyframes dryp { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+    .klar .hint7 { opacity: var(--vis, 1); }
+    /* Når introen er færdig, følger tekst og pil scrollen med det samme */
+    .efter-intro .tagline7, .efter-intro .hint7 { transition: opacity .15s linear; transition-delay: 0s; }
+
+    /* Topbjælken: navnet lander i midten */
+    .bar7 {
+      position: fixed; z-index: 20; inset: 0 0 auto; height: var(--bar);
+      display: flex; align-items: center;
+      background: rgb(242 236 228 / calc(var(--bg, 0) * .92));
+      border-bottom: 1px solid rgb(227 216 201 / var(--bg, 0));
+      backdrop-filter: blur(calc(var(--bg, 0) * 8px));
+    }
+    .bar7 .beholder { display: flex; justify-content: space-between; }
+    .bar7 nav { display: flex; gap: var(--luft-5); opacity: var(--nav, 0); transform: translateY(calc((1 - var(--nav, 0)) * -6px)); }
+    .bar7 a { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--espresso); text-decoration: none; }
+
+    /* ---------- Indholdet ---------- */
+    .tom { height: 100svh; }
+
+    .hero7 { text-align: center; padding: var(--luft-6) 0 var(--luft-4); }
+    .hero7 .label { margin-bottom: var(--luft-4); }
+    .hero7 h1 { font-weight: 300; font-size: clamp(2.6rem, 5.6vw, 5.2rem); line-height: 1; margin: 0 auto; }
+    .hero7 h1 em { color: var(--sand-dyb); }
+    .maske { display: block; overflow: hidden; padding-bottom: .08em; }
+    .maske > span { display: block; transform: translateY(105%); transition: transform 1.4s var(--blid); }
+    .maske + .maske > span { transition-delay: .12s; }
+    .vist .maske > span { transform: none; }
+    .hero7 .label { opacity: 0; transition: opacity 1s ease; }
+    .hero7.vist .label { opacity: 1; }
+
+    .buer { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: clamp(1rem, 2.5vw, 2.5rem); align-items: end; padding: var(--luft-5) 0 var(--luft-6); }
+    .bue {
+      aspect-ratio: 3 / 3.5; border-radius: 999px 999px 0 0; overflow: hidden;
+      display: grid; place-items: center;
+      clip-path: inset(100% 0 0 0 round 999px 999px 0 0);
+      transition: clip-path 1.6s var(--tung);
+    }
+    .bue.midt { aspect-ratio: 3 / 3.9; }
+    .bue .indre { width: 100%; height: 100%; display: grid; place-items: center; transform: scale(1.15); transition: transform 2.2s var(--blid); will-change: transform; }
+    .bue .papir { width: 60%; font-size: clamp(11px, 1.25vw, 17px); }
+    .bue .papir--menu { width: 44%; }
+    .bue .papir--skilt { width: 52%; }
+    .bue-tekst { display: flex; justify-content: space-between; padding-top: var(--luft-3); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; opacity: 0; transition: opacity 1s ease 1s; }
+    .bue-tekst span:first-child { font: italic 400 1rem / 1 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--taupe); }
+    .buer.vist .bue { clip-path: inset(0 0 0 0 round 999px 999px 0 0); }
+    .buer.vist .bue .indre { transform: scale(1); }
+    .buer.vist .bue-tekst { opacity: 1; }
+    .buer .kolonne:nth-child(2) .bue, .buer .kolonne:nth-child(2) .indre { transition-delay: 0s; }
+    .buer .kolonne:nth-child(1) .bue, .buer .kolonne:nth-child(1) .indre { transition-delay: .18s; }
+    .buer .kolonne:nth-child(3) .bue, .buer .kolonne:nth-child(3) .indre { transition-delay: .36s; }
+
+    .cta7 { text-align: center; padding-bottom: var(--luft-7); }
+
+    @media (max-width: 760px) {
+      .buer { grid-template-columns: 1fr 1fr; }
+      .buer .kolonne:first-child { display: none; }
+      .bue .papir--menu { width: 70%; font-size: 10px; }
+      .bue .papir--skilt { width: 70%; }
+      .bar7 nav a:not(:last-child) { display: none; }
+      .bar7 nav:first-child { visibility: hidden; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stort-navn span, .maske > span { opacity: 1; filter: none; transform: none; transition: none; }
+      .bue { clip-path: none; transition: none; } .bue .indre { transform: none; }
+      .tagline7, .hint7 { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar7" id="bar">
+    <div class="beholder">
+      <nav><a href="#">Kollektion</a></nav>
+      <nav><a href="#">Prøv selv</a><a href="#">Kontakt</a></nav>
+    </div>
+  </header>
+
+  <a class="logo stort-navn" id="navn" href="#" aria-label="Velora, til toppen"><span>V</span><span>E</span><span>L</span><span>O</span><span>R</span><span>A</span></a>
+  <p class="tagline7" id="tagline">Dekoration til enhver anledning</p>
+  <div class="hint7" id="hint" aria-hidden="true">Scroll<i></i></div>
+
+  <div class="tom" aria-hidden="true"></div>
+
+  <main class="beholder">
+    <section class="design" id="design">
+      <div class="design-tekst afslor hero7-tekst">
+        <span class="label">Design selv</span>
+        <h1><span class="maske"><span>Til borde,</span></span><span class="maske"><span><em>der bliver husket</em></span></span></h1>
+        <p>Vælg et produkt og en skabelon, skriv navnene, og se med det samme, hvordan det bliver.</p>
+
+        <div class="faner" id="faner" role="tablist" aria-label="Kategori">
+          <button type="button" role="tab" data-kategori="bordkort">Bordkort</button>
+          <button type="button" role="tab" data-kategori="fad">Forlovelsesfad</button>
+          <button type="button" role="tab" data-kategori="ringbaand">Ringbånd</button>
+          <button type="button" role="tab" data-kategori="henna">Hennagaver</button>
+          <button type="button" role="tab" data-kategori="gave">Bryllupsgaver</button>
+        </div>
+
+        <form class="valg" id="valg" onsubmit="return false">
+          <fieldset id="skabelon-blok"><legend>Skabelon</legend><div class="chips" id="skabeloner"></div></fieldset>
+
+          <fieldset><legend>Tekst</legend><div class="felter" id="felter"></div></fieldset>
+
+          <fieldset id="foto-blok">
+            <legend>Billede</legend>
+            <div class="upload">
+              <label class="knap knap--kontur" for="foto-felt">Vælg billede</label>
+              <input id="foto-felt" type="file" accept="image/*">
+              <button type="button" class="fjern" id="foto-fjern" hidden>Fjern</button>
+              <small id="foto-status" aria-live="polite">Valgfrit. Billedet vises kun på din skærm.</small>
+            </div>
+          </fieldset>
+
+          <fieldset><legend>Størrelse</legend><div class="chips" id="formater"></div></fieldset>
+
+          <fieldset id="retning-blok"><legend>Retning</legend><div class="chips" id="retninger"></div></fieldset>
+
+          <fieldset id="papir-blok">
+            <legend>Papir</legend>
+            <div class="chips" id="papirer"></div>
+            <p class="anbefaling" id="anbefaling"></p>
+          </fieldset>
+
+          <fieldset id="tilbehoer-blok"><legend>Tilbehør</legend><div id="tilbehoer" class="valg"></div></fieldset>
+        </form>
+
+        <div class="opsummering">
+          <p><b id="ops-titel">Bordkort</b><span id="ops-tekst"></span></p>
+          <a class="knap" href="#kontakt">Send forespørgsel</a>
+        </div>
+      </div>
+
+      <div class="design-scene">
+        <div class="scene5" id="scene" data-underlag="hvid">
+          <div class="produkt" id="produkt"></div>
+          <form class="underlag" onsubmit="return false" aria-label="Underlag"><div class="chips" id="underlag"></div></form>
+        </div>
+        <p class="maal" id="maal"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="udkast-skift" aria-label="Udkast">Udkast <a href="udkast-1-konvolut.html">1</a><a href="udkast-2-bordet.html">2</a><a href="udkast-3-navnet.html">3</a><a href="udkast-4-atelier.html">4</a><a href="udkast-5-folie.html">5</a><a href="udkast-6-buer.html">6</a><a href="udkast-7-scroll.html" aria-current="page">7</a></nav>
+
+  <script>
+    const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const navn = document.getElementById('navn');
+    const bar = document.getElementById('bar');
+    const rod = document.documentElement;
+    const klem = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const blød = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // rolig ind og ud
+
+    // Bogstaverne toner frem ét ad gangen
+    navn.querySelectorAll('span').forEach((s, i) => s.style.transitionDelay = (0.15 + i * 0.12) + 's');
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('klar')));
+    setTimeout(() => document.body.classList.add('efter-intro'), 3300);
+    addEventListener('scroll', () => document.body.classList.add('efter-intro'), { once: true, passive: true });
+
+    // Navnet følger scrollen: fra midten af skærmen til midten af topbjælken
+    const logoStr = 15; // px i topbjælken
+    function tegn() {
+      const t = roligt ? 1 : blød(klem(scrollY / (innerHeight * 0.7)));
+      const stor = parseFloat(getComputedStyle(navn).fontSize);
+      const skala = 1 + (logoStr / stor - 1) * t;
+      const y = (36 - innerHeight / 2) * t;                     // 36 = halvdelen af topbjælken
+      // translateX(.25em) til sidst opvejer spærringen efter sidste bogstav og skaleres med
+      navn.style.transform = `translate(-50%, -50%) translateY(${y}px) scale(${skala}) translateX(.25em)`;
+
+      const u = klem(scrollY / (innerHeight * 0.25));
+      rod.style.setProperty('--vis', 1 - u);
+      bar.style.setProperty('--bg', klem((scrollY - innerHeight * 0.6) / (innerHeight * 0.3)));
+      const nav = klem((scrollY - innerHeight * 0.55) / (innerHeight * 0.2));
+      bar.style.setProperty('--nav', nav);
+      bar.style.pointerEvents = nav > 0.5 ? 'auto' : 'none';
+    }
+
+    let ventende = false;
+    addEventListener('scroll', () => { if (!ventende) { ventende = true; requestAnimationFrame(() => { ventende = false; tegn(); }); } }, { passive: true });
+    addEventListener('resize', tegn);
+    tegn();
+
+    navn.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: roligt ? 'auto' : 'smooth' }); });
+
+    // Overskrift og buer afsløres, når de kommer ind på skærmen
+    const obs = new IntersectionObserver(poster => poster.forEach(p => {
+      if (p.isIntersecting) { p.target.classList.add('vist'); obs.unobserve(p.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.afslor').forEach(el => roligt ? el.classList.add('vist') : obs.observe(el));
+
+  </script>
+  <script src="js/designer.js"></script>
+</body>
+</html>

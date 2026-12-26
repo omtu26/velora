@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELORA – udkast 6: Buerne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/forside.css">
+  <style>
+    :root { --blid: cubic-bezier(.22, 1, .36, 1); --tung: cubic-bezier(.76, 0, .24, 1); }
+    body.laast { overflow: hidden; }
+
+    /* ---------- Tælleren ---------- */
+    .loader {
+      position: fixed; inset: 0; z-index: 50;
+      background: var(--elfenben);
+      transition: transform 1.3s var(--tung);
+    }
+    .loader .logo { position: absolute; top: 50%; left: 50%; translate: -50% -50%; font-size: var(--str-s); color: var(--espresso); }
+    .loader .tal {
+      position: absolute; left: var(--luft-5); bottom: var(--luft-4);
+      font: 300 clamp(4rem, 14vw, 11rem) / .8 var(--font-display);
+      color: var(--sand-dyb); font-variant-numeric: lining-nums tabular-nums;
+    }
+    .loader .linje { position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: var(--sand-dyb); transform-origin: left; transform: scaleX(var(--p, 0)); }
+    .loader .ord5 { position: absolute; right: var(--luft-5); bottom: var(--luft-5); font: italic 300 1.1rem / 1 var(--font-display); color: var(--taupe); }
+    .loader.vaek { transform: translateY(-100%); }
+
+    /* ---------- Forsiden ---------- */
+    .topbar6 { display: flex; justify-content: space-between; align-items: center; padding: var(--luft-4) 0; }
+    .topbar6 a { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--espresso); text-decoration: none; }
+    .topbar6 .logo { font-size: var(--str-s); }
+    .topbar6 nav { display: flex; gap: var(--luft-5); }
+
+    .hero6 { text-align: center; padding: clamp(1rem, 3vh, 2.5rem) 0 var(--luft-3); }
+    .hero6 .label { margin-bottom: var(--luft-4); }
+    .hero6 h1 { font-weight: 300; font-size: clamp(2.6rem, 5.6vw, 5.2rem); line-height: 1; margin: 0 auto; max-width: 14ch; }
+    .hero6 h1 em { color: var(--sand-dyb); }
+    .linje-maske { display: block; overflow: hidden; padding-bottom: .08em; }
+    .linje-maske > span { display: block; transform: translateY(105%); transition: transform 1.4s var(--blid); }
+
+    .buer { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: clamp(1rem, 2.5vw, 2.5rem); align-items: end; padding: var(--luft-4) 0 var(--luft-6); }
+    .bue {
+      position: relative; aspect-ratio: 3 / 3.5;
+      border-radius: 999px 999px 0 0; overflow: hidden;
+      display: grid; place-items: center;
+      clip-path: inset(100% 0 0 0 round 999px 999px 0 0);
+      transition: clip-path 1.6s var(--tung);
+    }
+    .bue.midt { aspect-ratio: 3 / 3.9; }
+    .bue .indre { width: 100%; height: 100%; display: grid; place-items: center; transform: scale(1.15); transition: transform 2.2s var(--blid); will-change: transform; }
+    .bue .papir { width: 60%; font-size: clamp(11px, 1.25vw, 17px); }
+    .bue .papir--menu { width: 44%; }
+    .bue .papir--skilt { width: 52%; }
+    .bue-tekst { display: flex; justify-content: space-between; padding-top: var(--luft-3); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; opacity: 0; transition: opacity 1s ease; }
+    .bue-tekst span:first-child { font: italic 400 1rem / 1 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--taupe); }
+
+    .inde .linje-maske > span { transform: none; }
+    .inde .bue { clip-path: inset(0 0 0 0 round 999px 999px 0 0); }
+    .inde .bue .indre { transform: scale(1); }
+    .inde .bue-tekst { opacity: 1; }
+
+    .cta6 { text-align: center; padding-bottom: var(--luft-7); opacity: 0; transition: opacity 1.2s ease 1.6s; }
+    .inde .cta6 { opacity: 1; }
+
+    @media (max-width: 760px) {
+      .buer { grid-template-columns: 1fr 1fr; }
+      .buer .kolonne:first-child { display: none; }
+      .bue .papir--menu { width: 70%; font-size: 10px; }
+      .bue .papir--skilt { width: 70%; }
+      .topbar6 nav a:not(:last-child) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .loader { display: none; } }
+  </style>
+</head>
+<body class="laast">
+  <div class="loader" id="loader" aria-hidden="true">
+    <span class="logo">Velora</span>
+    <span class="tal" id="tal">0</span>
+    <span class="ord5">Bordkort &amp; dekorationer</span>
+    <span class="linje" id="linje"></span>
+  </div>
+
+  <div id="side">
+    <header class="beholder topbar6">
+      <a class="logo" href="#">Velora</a>
+      <nav><a href="#">Kollektion</a><a href="#">Prøv selv</a><a href="#">Kontakt</a></nav>
+    </header>
+
+    <main class="beholder">
+      <section class="hero6">
+        <span class="label">Bordkort · Menukort · Skilte</span>
+        <h1><span class="linje-maske"><span>Til borde,</span></span><span class="linje-maske"><span><em>der bliver husket</em></span></span></h1>
+      </section>
+
+      <section class="buer" id="buer" aria-label="Kollektionen">
+        <div class="kolonne">
+          <div class="bue" style="background:var(--linned)"><div class="indre" data-dybde="10"><div class="papir papir--bordkort papir--ramme"><p class="navn">Sofie</p><span class="lille">Bord 1</span></div></div></div>
+          <div class="bue-tekst"><span>i.</span><span>Bordkort</span></div>
+        </div>
+        <div class="kolonne">
+          <div class="bue midt" style="background:var(--sand)"><div class="indre" data-dybde="18"><div class="papir papir--menu"><span class="lille">Menu</span><span class="overskrift">Aftenens menu</span><span class="linje">Hjertesalat med sprøde rødbeder</span><span class="prik"></span><span class="linje">Kalvecuvette, timian og rødvinssky</span><span class="prik"></span><span class="linje">Hvid chokolade og hindbær</span></div></div></div>
+          <div class="bue-tekst"><span>ii.</span><span>Menukort</span></div>
+        </div>
+        <div class="kolonne">
+          <div class="bue" style="background:var(--espresso)"><div class="indre" data-dybde="12"><div class="papir papir--skilt"><span class="lille">Velkommen til</span><span class="stor">Sofie &amp; Mikkels bryllup</span></div></div></div>
+          <div class="bue-tekst"><span>iii.</span><span>Skilte</span></div>
+        </div>
+      </section>
+
+      <div class="cta6"><a class="knap" href="#">Prøv dit eget navn</a></div>
+    </main>
+  </div>
+
+  <nav class="udkast-skift" aria-label="Udkast">Udkast <a href="udkast-1-konvolut.html">1</a><a href="udkast-2-bordet.html">2</a><a href="udkast-3-navnet.html">3</a><a href="udkast-4-atelier.html">4</a><a href="udkast-5-folie.html">5</a><a href="udkast-6-buer.html" aria-current="page">6</a><a href="udkast-7-scroll.html">7</a></nav>
+
+  <script>
+    const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const loader = document.getElementById('loader');
+    const tal = document.getElementById('tal');
+    const linje = document.getElementById('linje');
+    const side = document.getElementById('side');
+    const buer = [...document.querySelectorAll('.bue')];
+
+    function ind() {
+      document.body.classList.remove('laast');
+      side.classList.add('inde');
+      buer.forEach((b, i) => {
+        const forsink = 0.25 + [1, 0, 2][i] * 0.18 + 's';   // midten først, så siderne
+        b.style.transitionDelay = forsink;
+        b.querySelector('.indre').style.transitionDelay = forsink;
+        b.nextElementSibling.style.transitionDelay = (1.2 + i * 0.12) + 's';
+      });
+    }
+
+    if (roligt) { loader.remove(); ind(); }
+    else {
+      // Tælleren går fra 0 til 100 med en blød kurve
+      const varighed = 2200, start = performance.now();
+      (function tael(nu) {
+        const t = Math.min(1, (nu - start) / varighed);
+        const p = 1 - Math.pow(1 - t, 3);
+        tal.textContent = Math.round(p * 100);
+        linje.style.setProperty('--p', p);
+        if (t < 1) requestAnimationFrame(tael);
+        else setTimeout(() => { loader.classList.add('vaek'); setTimeout(ind, 450); setTimeout(() => loader.remove(), 1400); }, 250);
+      })(start);
+
+      // Indholdet i buerne flytter sig let modsat musen
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const indre = [...document.querySelectorAll('.indre')];
+        addEventListener('pointermove', e => {
+          const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+          indre.forEach(el => { const d = +el.dataset.dybde; el.style.translate = `${-x * d}px ${-y * d}px`; });
+        });
+      }
+    }
+  </script>
+</body>
+</html>

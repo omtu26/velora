@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELORA – stil og farver</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    /* Kun til denne oversigtsside */
+    header.top { padding: var(--luft-4) 0; border-bottom: 1px solid var(--farve-streg); }
+    header.top .beholder { display: flex; justify-content: space-between; align-items: center; }
+    header.top .logo { font-size: var(--str-s); }
+
+    section { padding: var(--luft-6) 0; }
+    .intro { padding-top: var(--luft-7); }
+
+    .logoer { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--luft-3); }
+    .logoflade { aspect-ratio: 4 / 3; display: grid; place-items: center; border-radius: var(--hjoerne); }
+    .logoflade .logo { font-size: clamp(1.1rem, 2.4vw, 1.6rem); }
+    .logoflade small { display: block; text-align: center; font-size: var(--str-xs); letter-spacing: var(--spaerring-label); text-transform: uppercase; margin-top: var(--luft-3); opacity: .75; }
+
+    .palet { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--luft-3); }
+    .farve { background: var(--hvid); border: 1px solid var(--farve-streg); border-radius: var(--hjoerne); overflow: hidden; }
+    .farve .proeve { height: 7rem; }
+    .farve div:last-child { padding: var(--luft-3); font-size: var(--str-s); line-height: 1.5; }
+    .farve b { display: block; font-weight: 500; }
+    .farve code { font-size: var(--str-xs); color: var(--farve-tekst-svag); }
+
+    .skala > * { margin-bottom: var(--luft-4); }
+    .skala .meta { font-size: var(--str-xs); color: var(--farve-tekst-svag); letter-spacing: .05em; margin-bottom: var(--luft-1); }
+
+    .raekke { display: flex; flex-wrap: wrap; gap: var(--luft-3); align-items: end; }
+
+    /* Eksempel: bordkort med live-forhåndsvisning */
+    .proev { display: grid; grid-template-columns: minmax(16rem, 22rem) 1fr; gap: var(--luft-6); align-items: center; background: var(--farve-flade); padding: var(--luft-6); border-radius: var(--hjoerne); }
+    .proev form { display: grid; gap: var(--luft-4); }
+    .bord { display: grid; place-items: center; min-height: 22rem; }
+    .bordkort {
+      width: min(100%, 24rem);
+      aspect-ratio: 3 / 2;
+      background: var(--hvid);
+      box-shadow: var(--skygge);
+      display: grid;
+      place-content: center;
+      text-align: center;
+      padding: var(--luft-5);
+      position: relative;
+    }
+    .bordkort::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--sand); pointer-events: none; }
+    .bordkort .navn { font-family: var(--font-display); font-style: italic; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
+    .bordkort .ekstra { font-size: var(--str-xs); letter-spacing: var(--spaerring-label); text-transform: uppercase; color: var(--sand-dyb); margin-top: var(--luft-3); }
+
+    @media (max-width: 760px) {
+      .proev { grid-template-columns: 1fr; padding: var(--luft-4); gap: var(--luft-5); }
+      .bord { min-height: 0; }
+      header.top .label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="beholder">
+      <a class="logo" href="stil.html">Velora</a>
+      <span class="label" style="margin:0">Stil og farver · udkast 1</span>
+    </div>
+  </header>
+
+  <main class="beholder">
+    <section class="intro">
+      <span class="label">Designgrundlag</span>
+      <h1>Stilrent, varmt og roligt</h1>
+      <p>Alt tager udgangspunkt i logoets sandfarve og de hvide, bredt spærrede bogstaver. Siden er lys og luftig, så dekorationerne og bordkortene er det, man ser.</p>
+    </section>
+
+    <section>
+      <span class="label">Logo</span>
+      <h2>Tre baggrunde</h2>
+      <div class="logoer">
+        <div class="logoflade" style="background:var(--sand);color:var(--hvid)"><div><span class="logo">Velora</span><small>Primær · på sand</small></div></div>
+        <div class="logoflade" style="background:var(--elfenben);color:var(--espresso);border:1px solid var(--farve-streg)"><div><span class="logo">Velora</span><small>På lys baggrund</small></div></div>
+        <div class="logoflade" style="background:var(--espresso);color:var(--sand)"><div><span class="logo">Velora</span><small>På mørk baggrund</small></div></div>
+      </div>
+    </section>
+
+    <section>
+      <span class="label">Farver</span>
+      <h2>Paletten</h2>
+      <div class="palet">
+        <div class="farve"><div class="proeve" style="background:var(--sand)"></div><div><b>Sand</b><code>#BFA991</code><br>Logoets farve. Flader og logo.</div></div>
+        <div class="farve"><div class="proeve" style="background:var(--sand-dyb)"></div><div><b>Dyb sand</b><code>#7A6652</code><br>Knapper og links.</div></div>
+        <div class="farve"><div class="proeve" style="background:var(--sand-lys)"></div><div><b>Lys sand</b><code>#E3D8C9</code><br>Streger og rammer.</div></div>
+        <div class="farve"><div class="proeve" style="background:var(--linned)"></div><div><b>Linned</b><code>#EFE7DC</code><br>Sektioner og kort.</div></div>
+        <div class="farve"><div class="proeve" style="background:var(--elfenben)"></div><div><b>Elfenben</b><code>#F8F4EE</code><br>Sidens baggrund.</div></div>
+        <div class="farve"><div class="proeve" style="background:var(--hvid);border-bottom:1px solid var(--farve-streg)"></div><div><b>Hvid</b><code>#FFFFFF</code><br>Logoets bogstaver og papir.</div></div>
+        <div class="farve"><div class="proeve" style="background:var(--taupe)"></div><div><b>Taupe</b><code>#6B5D4F</code><br>Sekundær tekst.</div></div>
+        <div class="farve"><div class="proeve" style="background:var(--espresso)"></div><div><b>Espresso</b><code>#2B2622</code><br>Tekst og overskrifter.</div></div>
+      </div>
+    </section>
+
+    <section class="skala">
+      <span class="label">Typografi</span>
+      <h2 style="margin-bottom:var(--luft-5)">Skrifttyper</h2>
+      <div><div class="meta">Cormorant Garamond · overskrift 1</div><h1 style="margin:0">Til jeres store dag</h1></div>
+      <div><div class="meta">Cormorant Garamond · overskrift 2</div><h2 style="margin:0">Bordkort og dekorationer</h2></div>
+      <div><div class="meta">Cormorant Garamond kursiv · navne på kort</div><p style="font-family:var(--font-display);font-style:italic;font-size:2rem;margin:0">Sofie &amp; Mikkel</p></div>
+      <div><div class="meta">Montserrat · brødtekst 16px</div><p style="margin:0">Vi designer og producerer bordkort, menukort, velkomstskilte og dekorationer til bryllupper og fester. Hvert stykke tilpasses jeres navne, farver og stil.</p></div>
+      <div><div class="meta">Montserrat · label</div><span class="label" style="margin:0">Se kollektionen</span></div>
+    </section>
+
+    <section>
+      <span class="label">Komponenter</span>
+      <h2>Knapper og felter</h2>
+      <div class="raekke" style="margin-bottom:var(--luft-5)">
+        <a class="knap" href="#proev">Prøv et bordkort</a>
+        <a class="knap knap--kontur" href="#proev">Se produkter</a>
+      </div>
+      <div class="raekke">
+        <div class="felt" style="flex:1 1 16rem"><label for="eks">Navn</label><input id="eks" placeholder="Fx Sofie Hansen"></div>
+      </div>
+    </section>
+
+    <section id="proev">
+      <span class="label">Eksempel</span>
+      <h2>Sådan kan "Prøv selv" se ud</h2>
+      <div class="proev">
+        <form onsubmit="return false">
+          <div class="felt">
+            <label for="navn">Gæstens navn</label>
+            <input id="navn" value="Sofie Hansen" maxlength="40" autocomplete="off">
+          </div>
+          <div class="felt">
+            <label for="ekstra">Bord eller tekst</label>
+            <input id="ekstra" value="Bord 4" maxlength="40" autocomplete="off">
+          </div>
+          <p style="font-size:var(--str-s);color:var(--farve-tekst-svag);margin:0">Kortet opdateres, mens du skriver.</p>
+        </form>
+        <div class="bord">
+          <div class="bordkort" aria-live="polite">
+            <p class="navn" id="vis-navn">Sofie Hansen</p>
+            <div class="ekstra" id="vis-ekstra">Bord 4</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Live-forhåndsvisning: textContent, så indtastet tekst aldrig tolkes som HTML
+    const kobl = (felt, vis, standard) => {
+      const f = document.getElementById(felt), v = document.getElementById(vis);
+      f.addEventListener('input', () => { v.textContent = f.value.trim() || standard; });
+    };
+    kobl('navn', 'vis-navn', 'Gæstens navn');
+    kobl('ekstra', 'vis-ekstra', '');
+  </script>
+</body>
+</html>

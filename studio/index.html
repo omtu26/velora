@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>VELORA – studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <header class="a-top">
+    <div class="a-brand"><span class="logo">VELORA</span><span class="label">Studio · Kollektion</span></div>
+    <div class="a-handlinger">
+      <span class="a-status" id="status" aria-live="polite"></span>
+      <button class="knap" id="gem" type="button" disabled hidden>Gem ændringer</button>
+      <button class="a-link" id="logud" type="button" hidden>Log ud</button>
+    </div>
+  </header>
+
+  <section class="a-login" id="login">
+    <form class="a-login-boks" id="login-form">
+      <h1>Log ind</h1>
+      <p>Skriv jeres adgangsnøgle fra GitHub.</p>
+      <div class="felt"><label for="noegle">Adgangsnøgle</label><input id="noegle" type="password" autocomplete="current-password" spellcheck="false" required></div>
+      <label class="a-husk"><input type="checkbox" id="husk" checked> Husk mig på denne enhed</label>
+      <button class="knap" type="submit">Log ind</button>
+      <p class="a-login-fejl" id="login-fejl" aria-live="assertive"></p>
+      <details class="a-hjaelp-lille">
+        <summary>Sådan får I en adgangsnøgle</summary>
+        <ol>
+          <li>Log ind på github.com, og gå til <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>.</li>
+          <li>Tryk <b>Generate new token</b>, giv den et navn, og vælg en udløbsdato.</li>
+          <li>Under <b>Repository access</b>: vælg <b>Only select repositories</b> og vælg hjemmesidens repository.</li>
+          <li>Under <b>Permissions → Repository permissions</b>: sæt <b>Contents</b> til <b>Read and write</b>.</li>
+          <li>Tryk <b>Generate token</b>, og kopiér nøglen hertil. Del den ikke med andre.</li>
+        </ol>
+      </details>
+      <button class="a-link" type="button" id="lokal" hidden>Arbejd i stedet i en mappe på denne computer</button>
+    </form>
+  </section>
+
+  <main class="a-layout" id="arbejde" hidden>
+    <aside class="a-liste">
+      <div class="a-liste-top"><h2>Produkter</h2><button class="knap knap--kontur" id="ny" type="button">+ Tilføj</button></div>
+      <ol id="liste"></ol>
+    </aside>
+
+    <section class="a-editor" id="editor" hidden>
+      <div class="a-kolonner">
+        <div class="a-billede">
+          <h3>Billede</h3>
+          <div class="a-ramme" id="ramme"><canvas id="laerred" width="400" height="500" aria-label="Forhåndsvisning af billedet. Træk for at flytte."></canvas><p class="a-tom" id="tom-billede">Intet billede endnu</p></div>
+          <p class="a-hint" id="billede-hint">Træk i billedet for at flytte det.</p>
+          <div class="a-knapper">
+            <label class="knap knap--kontur a-fil">Vælg nyt billede<input type="file" id="fil" accept="image/*"></label>
+            <button type="button" class="knap knap--kontur" id="venstre" title="Drej 90° mod uret">⟲ 90°</button>
+            <button type="button" class="knap knap--kontur" id="hoejre" title="Drej 90° med uret">⟳ 90°</button>
+            <button type="button" class="a-link" id="nulstil">Nulstil</button>
+          </div>
+          <div class="felt"><label for="vinkel">Finjuster vinkel <output id="vinkel-ud">0°</output></label><input type="range" id="vinkel" min="-45" max="45" step="0.5" value="0"></div>
+          <div class="felt"><label for="zoom">Zoom <output id="zoom-ud">100 %</output></label><input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></div>
+          <fieldset class="a-valg"><legend>Retning</legend>
+            <label><input type="radio" name="format" value="staaende" checked> Stående</label>
+            <label><input type="radio" name="format" value="liggende"> Liggende</label>
+            <label><input type="radio" name="format" value="kvadrat"> Kvadrat</label>
+          </fieldset>
+          <div class="felt"><label for="bredde">Billedstørrelse</label>
+            <select id="bredde"><option value="800">Lille · 800 px bred</option><option value="1000" selected>Mellem · 1000 px bred</option><option value="1400">Stor · 1400 px bred</option></select>
+          </div>
+        </div>
+
+        <div class="a-felter">
+          <h3>Oplysninger</h3>
+          <div class="felt"><label for="titel">Navn på produktet</label><input id="titel" maxlength="60"></div>
+          <div class="felt"><label for="kategori">Kategori</label><input id="kategori" maxlength="40" list="kategorier"><datalist id="kategorier"></datalist></div>
+          <div class="felt"><label for="tekst">Beskrivelse</label><textarea id="tekst" maxlength="300" rows="3"></textarea></div>
+          <div class="felt"><label for="alt">Billedtekst til skærmlæsere</label><textarea id="alt" maxlength="200" rows="2"></textarea><p class="a-hint">Beskriv kort, hvad billedet viser.</p></div>
+
+          <fieldset class="a-valg"><legend>Produkttype (styrer felterne i forespørgslen)</legend>
+            <label><input type="radio" name="type" value="papir"> Papir (bordkort m.m.)</label>
+            <label><input type="radio" name="type" value="fad"> Fad</label>
+            <label><input type="radio" name="type" value="baand"> Bånd</label>
+            <label><input type="radio" name="type" value="andet"> Andet</label>
+          </fieldset>
+          <div class="a-to" id="blok-papirtype">
+            <div class="felt"><label for="str">Standardstørrelse</label><select id="str"><option value="A7">A7</option><option value="A6">A6</option><option value="A5">A5</option><option value="Halv A4">Halv A4</option><option value="A4">A4</option><option value="">Andet</option></select></div>
+            <div class="felt"><label for="papir">Papir</label><select id="papir"><option value="300">300 GSM</option><option value="250">250 GSM</option><option value="220">220 GSM</option><option value="foto">Fotopapir</option><option value="">Ikke angivet</option></select></div>
+          </div>
+          <div class="felt" id="blok-stoerrelser"><label for="stoerrelser">Størrelser kunden kan vælge</label><input id="stoerrelser" maxlength="200" placeholder="Fx Ø 30 cm, Ø 40 cm"><p class="a-hint">Adskil med komma. Den første er standard.</p></div>
+
+          <div class="a-tjek">
+            <label><input type="checkbox" id="dato"> Kunden kan skrive en dato på produktet</label>
+            <label><input type="checkbox" id="egetBillede"> Kunden kan sende sit eget billede til produktet</label>
+          </div>
+
+          <div class="a-specs">
+            <div class="a-specs-top"><h4>Oplysninger på kortet</h4><button type="button" class="a-link" id="ny-spec">+ Tilføj linje</button></div>
+            <div id="specs"></div>
+          </div>
+
+          <button type="button" class="a-slet" id="slet">Slet produkt</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../data/kollektion.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

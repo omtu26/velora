@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELORA – udkast 5: Foliepræg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/forside.css">
+  <style>
+    :root {
+      --blid: cubic-bezier(.22, 1, .36, 1);
+      --papir: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.15 0 0 0 0 0.13 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      /* Champagnefolie, afledt af logoets sand */
+      --folie: linear-gradient(105deg, #8C7660 0%, #BFA991 18%, #F1E6D3 32%, #C9B49A 44%, #8E7862 58%, #D9C7AE 74%, #A08A73 100%);
+    }
+
+    .topbar { position: fixed; inset: 0 0 auto; z-index: 20; opacity: 0; transition: opacity 1s ease; }
+    .topbar.vis { opacity: 1; }
+
+    .rejse { height: 260vh; position: relative; }
+    .scene {
+      position: sticky; top: 0; height: 100svh; overflow: hidden;
+      display: grid; place-items: center;
+      background: var(--linned);
+    }
+    .scene::before { /* starter i kortets cremefarve, så kanten ikke ses, før kortet skrumper */
+      content: ""; position: absolute; inset: 0; background: #FBF8F3; opacity: var(--slør, 1); pointer-events: none;
+    }
+
+    /* Opdækningen omkring kortet (dukker op, når kortet skrumper) */
+    .omkring { position: absolute; inset: 0; pointer-events: none; }
+    .omkring .papir { position: absolute; font-size: clamp(10px, 1.2vw, 16px); opacity: 0; will-change: transform, opacity; }
+
+    /* Selve kortet: tegnet i slutstørrelse og skaleret op i starten */
+    .kort5 {
+      position: relative; z-index: 2;
+      width: min(44vw, 560px); aspect-ratio: 3 / 2;
+      display: grid; place-content: center; justify-items: center; gap: .9em;
+      background: var(--papir), #FBF8F3;
+      background-blend-mode: soft-light, normal;
+      font-size: min(1.25vw, 16px);
+      will-change: transform;
+      box-shadow: 0 0 0 rgb(43 38 34 / 0);
+    }
+
+    /* Blindpræg: monogram uden farve, kun lys og skygge */
+    .monogram {
+      width: 1.9em; aspect-ratio: 1; border-radius: 50%;
+      display: grid; place-items: center;
+      box-shadow: inset 1px 1px 2px rgb(43 38 34 / .14), inset -1px -1px 2px rgb(255 255 255 / .95), 0 0 0 .35em transparent;
+      font: italic 400 2.8em / 1 var(--font-display);
+      color: #F3EDE4;
+      text-shadow: -1px -1px 0 rgb(255 255 255 / .9), 1px 1px 1px rgb(43 38 34 / .2);
+      opacity: 0; transform: scale(.96);
+      transition: opacity 1.6s ease .3s, transform 1.6s var(--blid) .3s;
+    }
+
+    .folie {
+      font: 600 2.1em / 1 var(--font-logo);
+      letter-spacing: .5em; margin-right: -.5em; text-transform: uppercase;
+      background: var(--folie);
+      background-size: 250% 100%;
+      background-position: var(--fx, 100%) 50%;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 0 rgb(255 255 255 / .8)) drop-shadow(0 -1px 0 rgb(43 38 34 / .12));
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1.8s cubic-bezier(.65,0,.35,1) 1.2s, background-position .9s var(--blid);
+    }
+    .tagline { font: italic 300 1.35em / 1.3 var(--font-display); color: var(--taupe); opacity: 0; transition: opacity 1.4s ease 2.6s; }
+    .klar .monogram { opacity: 1; transform: none; }
+    .klar .folie { clip-path: inset(0 0 0 0); }
+    .klar .tagline { opacity: 1; }
+    .glimt .folie { animation: glimt 5s ease-in-out infinite; }
+    @keyframes glimt { 0%, 100% { background-position: 100% 50%; } 50% { background-position: 0% 50%; } }
+
+    .scroll5 {
+      position: absolute; z-index: 3; bottom: 5vh; left: 50%; translate: -50% 0;
+      font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--taupe);
+      display: grid; justify-items: center; gap: 10px; opacity: 0; transition: opacity 1s ease 3.4s;
+    }
+    .scroll5 i { width: 1px; height: 36px; background: var(--sand-dyb); transform-origin: top; animation: dryp 2s ease-in-out infinite; }
+    @keyframes dryp { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+    .klar .scroll5 { opacity: 1; }
+
+    .slutord {
+      position: absolute; z-index: 3; left: 0; right: 0; bottom: 7vh; text-align: center; opacity: 0;
+    }
+    .slutord h2 { font-weight: 300; font-size: clamp(1.8rem, 3.6vw, 3rem); margin-bottom: var(--luft-4); }
+    .slutord h2 em { color: var(--sand-dyb); }
+
+    .efter { padding: var(--luft-7) 0; text-align: center; }
+    .efter p { margin-inline: auto; color: var(--taupe); }
+
+    @media (max-width: 760px) {
+      .kort5 { width: 82vw; font-size: 3vw; }
+      .omkring .papir { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rejse { height: auto; } .scene { position: relative; }
+      .monogram, .folie, .tagline, .topbar { opacity: 1; transform: none; clip-path: none; transition: none; }
+      .scroll5 { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="beholder">
+      <a class="logo" href="#">Velora</a>
+      <nav><a href="#">Kollektion</a><a href="#">Prøv selv</a><a href="#">Kontakt</a></nav>
+    </div>
+  </header>
+
+  <section class="rejse" id="rejse" aria-label="Velkommen">
+    <div class="scene" id="scene">
+      <div class="omkring" aria-hidden="true">
+        <div class="papir papir--menu" data-pos="12,14,12" data-r="-3"><span class="lille">Menu</span><span class="overskrift">Aftenens menu</span><span class="linje">Hjertesalat med rødbeder</span><span class="prik"></span><span class="linje">Kalvecuvette og timian</span><span class="prik"></span><span class="linje">Hvid chokolade</span></div>
+        <div class="papir papir--skilt" data-pos="76,12,14" data-r="3"><span class="lille">Velkommen til</span><span class="stor">Sofie &amp; Mikkel</span></div>
+        <div class="papir papir--bordkort papir--ramme" data-pos="8,66,16" data-r="5"><p class="navn">Ida</p><span class="lille">Bord 2</span></div>
+        <div class="papir papir--bordkort papir--ramme" data-pos="76,66,16" data-r="-4"><p class="navn">Jonas</p><span class="lille">Bord 2</span></div>
+      </div>
+
+      <div class="kort5" id="kort5">
+        <div class="monogram" aria-hidden="true">V</div>
+        <div class="folie" id="folie">Velora</div>
+        <div class="tagline">Præget i papir, sat på bordet</div>
+      </div>
+
+      <div class="scroll5" id="scroll5">Træd indenfor<i></i></div>
+
+      <div class="slutord" id="slutord">
+        <h2>Hver detalje, <em>præget med omhu</em></h2>
+        <a class="knap" href="#">Prøv dit navn i folie</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="beholder efter">
+    <span class="label">Kollektionen</span>
+    <h2>Folie, præg og tungt bomuldspapir</h2>
+    <p>Vælg mellem champagnefolie, blindpræg og klassisk tryk. Se dit eget navn på kortet, før du bestiller.</p>
+  </main>
+
+  <nav class="udkast-skift" aria-label="Udkast">Udkast <a href="udkast-1-konvolut.html">1</a><a href="udkast-2-bordet.html">2</a><a href="udkast-3-navnet.html">3</a><a href="udkast-4-atelier.html">4</a><a href="udkast-5-folie.html" aria-current="page">5</a><a href="udkast-6-buer.html">6</a><a href="udkast-7-scroll.html">7</a></nav>
+
+  <script>
+    const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scene = document.getElementById('scene');
+    const rejse = document.getElementById('rejse');
+    const kort = document.getElementById('kort5');
+    const folie = document.getElementById('folie');
+    const slutord = document.getElementById('slutord');
+    const scroll5 = document.getElementById('scroll5');
+    const topbar = document.getElementById('topbar');
+    const omkring = [...document.querySelectorAll('.omkring .papir')];
+
+    omkring.forEach(el => {
+      const [x, y, w] = el.dataset.pos.split(',');
+      Object.assign(el.style, { left: x + '%', top: y + '%', width: w + '%' });
+    });
+
+    const klem = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const del = (p, a, b) => klem((p - a) / (b - a));
+    const blød = t => 1 - Math.pow(1 - t, 3);
+
+    // Kortet fylder skærmen i starten: skalér op, så det dækker
+    function startSkala() {
+      const r = kort.offsetWidth, h = kort.offsetHeight;
+      return Math.min(innerWidth / r, innerHeight / h) * 0.9; // indholdet skal være helt synligt
+    }
+
+    function tegn(p) {
+      const s0 = startSkala();
+      const t = blød(del(p, 0.05, 0.6));
+      const skala = s0 + (1 - s0) * t;
+      kort.style.transform = `translateY(${-6 * t}vh) scale(${skala}) rotate(${-1.5 * t}deg)`;
+      scene.style.setProperty('--slør', 1 - blød(del(p, 0.05, 0.4)));
+      kort.style.boxShadow = `0 ${30 * t}px ${70 * t}px -${25 * t}px rgb(43 38 34 / ${0.35 * t})`;
+      scroll5.style.opacity = roligt ? 0 : 1 - del(p, 0, 0.08);
+
+      omkring.forEach((el, i) => {
+        const u = blød(del(p, 0.35 + i * 0.06, 0.7 + i * 0.06));
+        el.style.opacity = u;
+        el.style.transform = `translateY(${(1 - u) * 40}px) rotate(${el.dataset.r}deg)`;
+      });
+
+      const s = blød(del(p, 0.75, 0.95));
+      slutord.style.opacity = s;
+      slutord.style.transform = `translateY(${(1 - s) * 20}px)`;
+      slutord.style.pointerEvents = s > .5 ? 'auto' : 'none';
+      topbar.classList.toggle('vis', p > 0.5);
+    }
+
+    function fremdrift() { const r = rejse.getBoundingClientRect(); return klem(-r.top / (r.height - innerHeight)); }
+    let ventende = false;
+    const opdater = () => { ventende = false; tegn(fremdrift()); };
+
+    if (roligt) { tegn(1); }
+    else {
+      requestAnimationFrame(() => requestAnimationFrame(() => scene.classList.add('klar')));
+      setTimeout(() => scene.classList.add('glimt'), 3200);
+      addEventListener('scroll', () => { if (!ventende) { ventende = true; requestAnimationFrame(opdater); } }, { passive: true });
+      addEventListener('resize', opdater);
+      opdater();
+
+      // Folien fanger lyset, når musen bevæger sig
+      if (matchMedia('(hover: hover)').matches) {
+        scene.addEventListener('pointermove', e => {
+          scene.classList.remove('glimt');
+          folie.style.setProperty('--fx', (100 - (e.clientX / innerWidth) * 100) + '%');
+        });
+      }
+    }
+  </script>
+</body>
+</html>

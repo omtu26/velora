@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELORA – udkast 4: Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/forside.css">
+  <style>
+    :root { --blid: cubic-bezier(.22, 1, .36, 1); --tung: cubic-bezier(.76, 0, .24, 1); }
+    body.laast { overflow: hidden; }
+
+    /* ---------- Tæppet ---------- */
+    .taeppe { position: fixed; inset: 0; z-index: 50; pointer-events: auto; cursor: pointer; }
+    .taeppe .halv {
+      position: absolute; left: 0; right: 0; height: 50.1%;
+      background: var(--espresso);
+      transition: transform 1.5s var(--tung);
+    }
+    .taeppe .top { top: 0; }
+    .taeppe .bund { bottom: 0; }
+    .taeppe .indhold {
+      position: absolute; inset: 0;
+      display: grid; place-content: center; justify-items: center;
+      color: var(--elfenben); text-align: center;
+      transition: opacity .6s ease;
+    }
+    .streg-g {
+      width: min(46vw, 520px); height: 1px; background: var(--sand);
+      transform: scaleX(0); transition: transform 1.4s var(--tung) .3s;
+    }
+    .ord { display: flex; margin: 2.2rem 0 1.6rem; }
+    .ord span { display: block; overflow: hidden; }
+    .ord i {
+      display: block; font-style: normal;
+      font: 500 clamp(2rem, 6.5vw, 5rem) / 1 var(--font-logo);
+      padding: 0 .25em;
+      transform: translateY(110%);
+      transition: transform 1.3s var(--blid);
+    }
+    .undertekst { font: italic 300 clamp(1.05rem, 2vw, 1.4rem) / 1.3 var(--font-display); color: var(--sand-lys); opacity: 0; transition: opacity 1.2s ease; }
+    .hjoerne {
+      position: absolute; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: rgb(239 231 220 / .55);
+      opacity: 0; transition: opacity 1s ease;
+    }
+    .hjoerne.v { left: var(--luft-5); bottom: var(--luft-5); }
+    .hjoerne.h { right: var(--luft-5); bottom: var(--luft-5); }
+
+    .startet .streg-g { transform: scaleX(1); }
+    .startet .ord i { transform: none; }
+    .startet .undertekst, .startet .hjoerne { opacity: 1; }
+    .startet .undertekst { transition-delay: 1.9s; }
+    .startet .hjoerne { transition-delay: 2.3s; }
+
+    .aabnet .indhold { opacity: 0; }
+    .aabnet .top { transform: translateY(-100%); transition-delay: .35s; }
+    .aabnet .bund { transform: translateY(100%); transition-delay: .35s; }
+    .aabnet { pointer-events: none; }
+
+    /* ---------- Den redaktionelle forside ---------- */
+    .linjebar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: var(--luft-4) 0; border-bottom: 1px solid var(--farve-streg); }
+    .linjebar a { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--espresso); text-decoration: none; }
+    .linjebar .logo { font-size: var(--str-s); justify-self: center; }
+    .linjebar .hoejre { justify-self: end; display: flex; gap: var(--luft-5); }
+
+    .redaktion { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--luft-4); padding: clamp(3rem, 9vh, 6rem) 0 var(--luft-6); align-items: end; }
+    .redaktion h1 {
+      grid-column: 1 / 10;
+      font-weight: 300; font-size: clamp(3rem, 8.5vw, 8.5rem); line-height: .95; letter-spacing: -.01em; margin: 0;
+    }
+    .redaktion h1 em { font-style: italic; color: var(--sand-dyb); }
+    .redaktion .side { grid-column: 10 / 13; padding-bottom: 1rem; }
+    .redaktion .side p { font-size: var(--str-s); color: var(--taupe); }
+    .linkpil { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--espresso); text-decoration: none; border-bottom: 1px solid var(--espresso); padding-bottom: 6px; }
+
+    .kollektion { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--luft-4); padding-bottom: var(--luft-7); }
+    .vaerk .ramme {
+      aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden;
+      transition: transform 1.2s var(--blid);
+    }
+    .vaerk .ramme .papir { width: 62%; font-size: clamp(12px, 1.3vw, 17px); transition: transform 1.2s var(--blid); }
+    .vaerk:hover .ramme .papir { transform: translateY(-6px) rotate(-1deg); }
+    .vaerk .tekst { display: flex; justify-content: space-between; padding-top: var(--luft-3); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; }
+    .vaerk .tekst span:first-child { color: var(--taupe); }
+
+    .rejs { opacity: 0; transform: translateY(40px); transition: opacity 1.4s ease, transform 1.4s var(--blid); }
+    .rejs.vist { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      .redaktion h1, .redaktion .side { grid-column: 1 / -1; }
+      .kollektion { grid-template-columns: 1fr; }
+      .linjebar { grid-template-columns: 1fr auto; }
+      .linjebar .logo { justify-self: start; }
+      .linjebar .venstre, .linjebar .hoejre a:not(:last-child) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .taeppe { display: none; } .rejs { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body class="laast">
+  <div class="taeppe" id="taeppe" role="button" tabindex="0" aria-label="Gå ind på siden">
+    <div class="halv top"></div>
+    <div class="halv bund"></div>
+    <div class="indhold">
+      <div class="streg-g"></div>
+      <div class="ord" aria-label="Velora"><span><i>V</i></span><span><i>E</i></span><span><i>L</i></span><span><i>O</i></span><span><i>R</i></span><span><i>A</i></span></div>
+      <p class="undertekst">Atelier for bordkort og dekorationer</p>
+    </div>
+    <span class="hjoerne v">Kollektion 2027</span>
+    <span class="hjoerne h">Bryllupper &amp; fester</span>
+  </div>
+
+  <header class="beholder linjebar">
+    <nav class="venstre"><a href="#">Kollektion</a></nav>
+    <a class="logo" href="#">Velora</a>
+    <nav class="hoejre"><a href="#">Prøv selv</a><a href="#">Kontakt</a></nav>
+  </header>
+
+  <main class="beholder">
+    <section class="redaktion">
+      <h1 class="rejs">Kunsten at<br><em>dække op</em></h1>
+      <div class="side rejs">
+        <p>Bordkort, menukort og dekorationer, designet til den enkelte fest og trykt på tungt papir.</p>
+        <a class="linkpil" href="#">Se kollektionen</a>
+      </div>
+    </section>
+
+    <section class="kollektion">
+      <a class="vaerk rejs" href="#" style="text-decoration:none;color:inherit">
+        <div class="ramme" style="background:var(--linned)"><div class="papir papir--bordkort papir--ramme"><p class="navn">Sofie</p><span class="lille">Bord 1</span></div></div>
+        <div class="tekst"><span>01</span><span>Bordkort</span></div>
+      </a>
+      <a class="vaerk rejs" href="#" style="text-decoration:none;color:inherit">
+        <div class="ramme" style="background:var(--sand)"><div class="papir papir--menu" style="width:44%"><span class="lille">Menu</span><span class="overskrift">Aftenens menu</span><span class="linje">Hjertesalat med sprøde rødbeder</span><span class="prik"></span><span class="linje">Kalvecuvette og timian</span><span class="prik"></span><span class="linje">Hvid chokolade og hindbær</span></div></div>
+        <div class="tekst"><span>02</span><span>Menukort</span></div>
+      </a>
+      <a class="vaerk rejs" href="#" style="text-decoration:none;color:inherit">
+        <div class="ramme" style="background:var(--espresso)"><div class="papir papir--skilt" style="width:52%"><span class="lille">Velkommen til</span><span class="stor">Sofie &amp; Mikkels bryllup</span></div></div>
+        <div class="tekst"><span>03</span><span>Skilte</span></div>
+      </a>
+    </section>
+  </main>
+
+  <nav class="udkast-skift" aria-label="Udkast">Udkast <a href="udkast-1-konvolut.html">1</a><a href="udkast-2-bordet.html">2</a><a href="udkast-3-navnet.html">3</a><a href="udkast-4-atelier.html" aria-current="page">4</a><a href="udkast-5-folie.html">5</a><a href="udkast-6-buer.html">6</a><a href="udkast-7-scroll.html">7</a></nav>
+
+  <script>
+    const taeppe = document.getElementById('taeppe');
+    const rejs = document.querySelectorAll('.rejs');
+    const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let aabnet = false;
+
+    // Bogstaverne glider op ét ad gangen
+    taeppe.querySelectorAll('.ord i').forEach((el, i) => el.style.transitionDelay = (0.9 + i * 0.09) + 's');
+    requestAnimationFrame(() => requestAnimationFrame(() => taeppe.classList.add('startet')));
+
+    function aabn() {
+      if (aabnet) return;
+      aabnet = true;
+      taeppe.classList.add('aabnet');
+      document.body.classList.remove('laast');
+      rejs.forEach((el, i) => setTimeout(() => el.classList.add('vist'), 900 + i * 150));
+      setTimeout(() => taeppe.remove(), 2200);
+    }
+
+    if (roligt) { aabn(); }
+    else {
+      setTimeout(aabn, 4400);                       // åbner af sig selv
+      taeppe.addEventListener('click', aabn);       // eller med det samme ved klik
+      taeppe.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') aabn(); });
+    }
+  </script>
+</body>
+</html>

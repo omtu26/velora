@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELORA – udkast 1: Konvolutten</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/forside.css">
+  <style>
+    body.laast { overflow: hidden; }
+
+    :root {
+      /* Papirstruktur: fin støj, lagt oven på fladerne */
+      --papir: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.15 0 0 0 0 0.13 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --blid: cubic-bezier(.22, 1, .36, 1);
+      --fold: cubic-bezier(.65, 0, .35, 1);
+    }
+
+    /* ---------- Indgangen ---------- */
+    .indgang {
+      position: fixed; inset: 0; z-index: 50;
+      display: grid; place-items: center; align-content: center; gap: clamp(2rem, 6vh, 3.5rem);
+      background:
+        var(--papir),
+        radial-gradient(70% 60% at 50% 42%, #CFBEA6 0%, var(--sand) 55%, #A9937B 100%);
+      background-blend-mode: soft-light, normal;
+      transition: opacity .9s ease, visibility 0s linear .9s;
+    }
+    .indgang.faerdig { opacity: 0; visibility: hidden; }
+
+    .svaev { animation: svaev 7s ease-in-out infinite; }
+    @keyframes svaev {
+      0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+      50%      { transform: translateY(-7px) rotate(-0.6deg); }
+    }
+
+    .kuvert {
+      --b: min(84vw, 540px);
+      width: var(--b); aspect-ratio: 3 / 2;
+      position: relative;
+      perspective: 1600px;
+      opacity: 0; translate: 0 24px; /* translate, så åbningens transform ikke overskrives */
+      animation: ankomst 1.6s var(--blid) .2s forwards;
+      transition: transform 1.8s var(--blid);
+    }
+    @keyframes ankomst { to { opacity: 1; translate: 0 0; } }
+    .kuvert > * { position: absolute; inset: 0; }
+    .kuvert svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+    .skygge {
+      inset: auto 4% -9% 4%; height: 18%;
+      background: radial-gradient(50% 50% at 50% 50%, rgb(43 38 34 / .35), transparent 72%);
+      filter: blur(6px);
+      transition: transform 1.8s var(--blid), opacity 1.8s var(--blid);
+    }
+
+    /* Kortet ligger mellem bagside og lomme */
+    .kort {
+      inset: 5% 5.5% auto; height: 88%;
+      z-index: 2;
+      background: #FFFDF9;
+      box-shadow: 0 1px 1px rgb(43 38 34 / .08), 0 10px 30px -12px rgb(43 38 34 / .3);
+      display: grid; place-content: center; text-align: center; gap: .9em;
+      font-size: calc(var(--b) / 24);
+      transition: transform 1.9s var(--blid);
+    }
+    .kort::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgb(191 169 145 / .7); }
+    .kort::after { content: ""; position: absolute; inset: 0; background: var(--papir); opacity: .25; mix-blend-mode: multiply; pointer-events: none; }
+    .kort .logo {
+      font-size: 1.15em; color: var(--espresso);
+      letter-spacing: .12em; margin-right: -.12em;
+      text-shadow: 0 1px 0 rgb(255 255 255 / .9), 0 -1px 0 rgb(43 38 34 / .12); /* svagt præget */
+      opacity: 0;
+    }
+    .kort .under { font: italic 400 .95em / 1.2 var(--font-display); color: var(--sand-dyb); opacity: 0; }
+    .kort .indhold { transition: opacity .5s ease; display: contents; }
+
+    .lomme { z-index: 3; pointer-events: none; }
+
+    /* Klappen: to sider, så foret ses, når den åbnes */
+    .klap {
+      z-index: 4;
+      transform-style: preserve-3d;
+      transform-origin: 50% 0;
+      transition: transform 1.25s var(--fold), z-index 0s linear .55s;
+    }
+    .klap .side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    /* Bagsiden drejes om klappens midterlinje (y = 118 af 400) og er tegnet spejlvendt, så den dækker forsiden præcist */
+    .klap .bagside { transform-origin: 50% 29.5%; transform: rotateX(180deg); }
+
+    /* Seglet sidder på klappen og løftes med op */
+    .segl {
+      position: absolute; left: 50%; top: 58.5%;
+      width: clamp(58px, 15%, 84px); aspect-ratio: 1;
+      translate: -50% -50%;
+      padding: 0; border: 0; background: none; cursor: pointer;
+      border-radius: 50%;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      filter: drop-shadow(0 3px 3px rgb(43 38 34 / .35)) drop-shadow(0 1px 0 rgb(255 255 255 / .15));
+      transition: transform .5s var(--blid);
+    }
+    .segl:hover { transform: scale(1.04); }
+    .segl:active { transform: scale(.96); }
+    .segl:focus-visible { outline: 1px solid var(--hvid); outline-offset: 6px; }
+    .segl svg { width: 100%; height: 100%; }
+    .segl .skaer { /* langsomt lysskær over voksen */
+      transform: translateX(-120%);
+      animation: skaer 4.5s ease-in-out 2.4s infinite;
+    }
+    @keyframes skaer { 0% { transform: translateX(-120%); } 35%, 100% { transform: translateX(120%); } }
+
+    .hint {
+      margin: 0; text-align: center;
+      font: italic 400 clamp(1.05rem, 2.2vw, 1.3rem) / 1.3 var(--font-display);
+      color: rgb(255 255 255 / .92);
+      letter-spacing: .02em;
+      opacity: 0; animation: frem 1.4s ease 1.4s forwards;
+      transition: opacity .6s ease;
+    }
+    .hint small { display: block; margin-top: .5rem; font: 500 10px / 1 var(--font-tekst); letter-spacing: .28em; text-transform: uppercase; color: rgb(255 255 255 / .7); }
+    @keyframes frem { to { opacity: 1; } }
+
+    .spring {
+      position: absolute; top: var(--luft-4); right: var(--luft-4);
+      min-height: 44px; padding: 0 var(--luft-3);
+      background: none; border: 0; cursor: pointer;
+      color: rgb(255 255 255 / .75);
+      font: italic 400 1rem / 1 var(--font-display);
+      transition: color var(--overgang);
+    }
+    .spring:hover { color: var(--hvid); }
+
+    /* ---------- Åbningen ---------- */
+    .aaben .svaev { animation-play-state: paused; }
+    .aaben .segl { pointer-events: none; }
+    .aaben .segl .skaer { animation: none; }
+    .aaben .klap { transform: rotateX(178deg); z-index: 1; }
+    .aaben .kort { transform: translateY(-54%); transition-delay: .85s; }
+    .aaben .kuvert { transform: translateY(26%); transition-delay: .85s; }
+    .aaben .skygge { transform: translateY(10%) scaleX(.9); opacity: .7; transition-delay: .85s; }
+    .aaben .hint { opacity: 0; animation: none; }
+    .aaben .kort .logo { animation: spred 2.2s var(--blid) 1.5s forwards; }
+    .aaben .kort .under { animation: frem 1.4s ease 2.2s forwards; }
+    @keyframes spred { from { letter-spacing: .12em; margin-right: -.12em; opacity: 0; } to { letter-spacing: .5em; margin-right: -.5em; opacity: 1; } }
+    .kort.tom .logo, .kort.tom .under { opacity: 0 !important; animation: none; transition: opacity .4s ease; }
+
+    /* Kortet udvider sig og bliver til siden */
+    .sloer {
+      position: fixed; inset: 0; z-index: 60;
+      background: var(--elfenben);
+      clip-path: inset(var(--t, 50%) var(--h, 50%) var(--b, 50%) var(--v, 50%));
+      visibility: hidden;
+      transition: clip-path 1.3s var(--fold), opacity .8s ease;
+    }
+    .sloer.vis { visibility: visible; }
+    .sloer.fuld { clip-path: inset(0 0 0 0); }
+    .sloer.vaek { opacity: 0; pointer-events: none; }
+
+    /* ---------- Forsiden ---------- */
+    .opstilling { position: relative; height: clamp(20rem, 42vw, 32rem); }
+    .opstilling .papir { position: absolute; font-size: clamp(14px, 1.6vw, 20px); }
+    .opstilling .p1 { width: 44%; left: 4%; top: 10%; rotate: -4deg; }
+    .opstilling .p2 { width: 30%; right: 6%; top: 2%; rotate: 3deg; }
+    .opstilling .p3 { width: 46%; left: 30%; bottom: 4%; rotate: 1.5deg; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .svaev, .kuvert, .hint, .segl .skaer { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="laast">
+  <div class="indgang" id="indgang">
+    <button class="spring" id="spring">Spring over</button>
+
+    <div class="svaev">
+      <div class="kuvert" id="kuvert">
+        <div class="skygge"></div>
+
+        <!-- Bagside og for -->
+        <svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="foer" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="18" height="18" fill="#EFE7DC"/>
+              <path d="M9 0v18" stroke="#D9CBB7" stroke-width="1"/>
+            </pattern>
+            <linearGradient id="bag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A38C74"/><stop offset="1" stop-color="#B39D85"/></linearGradient>
+          </defs>
+          <rect width="600" height="400" rx="3" fill="url(#bag)"/>
+          <rect x="10" y="8" width="580" height="230" fill="url(#foer)" opacity=".9"/>
+        </svg>
+
+        <div class="kort" id="kort">
+          <span class="logo">Velora</span>
+          <span class="under">Bordkort &amp; dekorationer</span>
+        </div>
+
+        <!-- Lommen foran kortet -->
+        <svg class="lomme" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C3AE96"/><stop offset=".5" stop-color="#C9B59D"/><stop offset="1" stop-color="#BBA58D"/></linearGradient>
+            <linearGradient id="bund" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDBAA2"/><stop offset="1" stop-color="#BEA890"/></linearGradient>
+            <filter id="blod" x="-5%" y="-20%" width="110%" height="140%"><feDropShadow dx="0" dy="-2" stdDeviation="3" flood-color="#2B2622" flood-opacity=".18"/></filter>
+          </defs>
+          <path d="M0 0 C 120 95, 220 170, 288 214 Q 300 222 312 214 C 380 170, 480 95, 600 0 V 400 H 0 Z" fill="url(#side)"/>
+          <path d="M0 400 C 120 300, 220 236, 286 206 Q 300 200 314 206 C 380 236, 480 300, 600 400 Z" fill="url(#bund)" filter="url(#blod)"/>
+          <rect width="600" height="400" fill="none" stroke="rgb(255 255 255 / .18)" stroke-width="1.5"/>
+        </svg>
+
+        <!-- Klappen -->
+        <div class="klap" id="klap">
+          <svg class="side" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="klapfor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4C2AA"/><stop offset="1" stop-color="#C2AD94"/></linearGradient>
+              <filter id="klapskygge" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#2B2622" flood-opacity=".22"/></filter>
+            </defs>
+            <path d="M0 0 H 600 C 470 100, 380 170, 318 222 Q 300 236 282 222 C 220 170, 130 100, 0 0 Z" fill="url(#klapfor)" filter="url(#klapskygge)"/>
+          </svg>
+          <svg class="side bagside" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+            <g transform="translate(0 236) scale(1 -1)">
+            <path d="M0 0 H 600 C 470 100, 380 170, 318 222 Q 300 236 282 222 C 220 170, 130 100, 0 0 Z" fill="url(#foer)"/>
+            <path d="M0 0 H 600 C 470 100, 380 170, 318 222 Q 300 236 282 222 C 220 170, 130 100, 0 0 Z" fill="none" stroke="#C9B59D" stroke-width="10"/>
+            </g>
+          </svg>
+
+          <button class="segl" id="segl" aria-label="Åbn invitationen">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <radialGradient id="voks" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#937C66"/><stop offset=".55" stop-color="#7A6652"/><stop offset="1" stop-color="#584838"/></radialGradient>
+                <radialGradient id="praeg" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#6A5745"/><stop offset="1" stop-color="#7F6B57"/></radialGradient>
+                <linearGradient id="lys" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <clipPath id="voksform"><path d="M50 3 C 63 2, 70 9, 80 13 C 91 18, 97 29, 96 41 C 99 52, 97 63, 90 72 C 85 83, 75 92, 62 95 C 51 99, 39 97, 29 92 C 17 88, 8 78, 5 66 C 1 55, 3 43, 7 32 C 12 19, 24 9, 37 5 C 41 4, 46 3, 50 3 Z"/></clipPath>
+              </defs>
+              <g clip-path="url(#voksform)">
+                <rect width="100" height="100" fill="url(#voks)"/>
+                <circle cx="50" cy="50" r="31" fill="url(#praeg)"/>
+                <circle cx="50" cy="50" r="31" fill="none" stroke="#9A846D" stroke-width="1" opacity=".7"/>
+                <circle cx="50" cy="50" r="27" fill="none" stroke="#5A4A3A" stroke-width=".6" opacity=".6"/>
+                <text x="50" y="62" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="36" fill="#4E4032">V</text>
+                <text x="50" y="61" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="36" fill="#C2AD95" opacity=".9">V</text>
+                <rect class="skaer" x="-20" y="0" width="60" height="100" fill="url(#lys)" transform-origin="50 50"/>
+              </g>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint" id="hint">Til jer, der holder af detaljerne<small>Tryk på seglet</small></p>
+  </div>
+
+  <div class="sloer" id="sloer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="beholder">
+      <a class="logo" href="#">Velora</a>
+      <nav><a href="#">Produkter</a><a href="#">Prøv selv</a><a href="#">Kontakt</a></nav>
+    </div>
+  </header>
+
+  <main class="beholder">
+    <section class="hero">
+      <div>
+        <span class="label frem">Bordkort · Dekorationer · Skilte</span>
+        <h1 class="frem">Detaljerne, gæsterne husker</h1>
+        <p class="frem">Vi designer bordkort, menukort og dekorationer til bryllupper og fester. Prøv dine egne navne på vores skabeloner, og se resultatet, før du bestiller.</p>
+        <div class="knapper frem">
+          <a class="knap" href="#">Prøv et bordkort</a>
+          <a class="knap knap--kontur" href="#">Se produkter</a>
+        </div>
+      </div>
+      <div class="opstilling frem" aria-hidden="true">
+        <div class="papir papir--skilt p2"><span class="lille">Velkommen til</span><span class="stor">Sofie &amp; Mikkels bryllup</span></div>
+        <div class="papir papir--bordkort papir--ramme p1"><p class="navn">Sofie</p><span class="lille">Bord 1</span></div>
+        <div class="papir papir--bordkort papir--ramme p3"><p class="navn">Mikkel</p><span class="lille">Bord 1</span></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="udkast-skift" aria-label="Udkast">Udkast <a href="udkast-1-konvolut.html" aria-current="page">1</a><a href="udkast-2-bordet.html">2</a><a href="udkast-3-navnet.html">3</a><a href="udkast-4-atelier.html">4</a><a href="udkast-5-folie.html">5</a><a href="udkast-6-buer.html">6</a><a href="udkast-7-scroll.html">7</a></nav>
+
+  <script>
+    const indgang = document.getElementById('indgang');
+    const kort = document.getElementById('kort');
+    const sloer = document.getElementById('sloer');
+    const fremElementer = document.querySelectorAll('.frem');
+    const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vent = ms => new Promise(r => setTimeout(r, ms));
+    let igang = false;
+
+    function visForside(forsinkelse = 300) {
+      indgang.classList.add('faerdig');
+      document.body.classList.remove('laast');
+      fremElementer.forEach((el, i) => setTimeout(() => el.classList.add('vist'), forsinkelse + i * 160));
+    }
+
+    async function aabn() {
+      if (igang) return;
+      igang = true;
+      indgang.classList.add('aaben');
+      await vent(4300);                 // kortet er oppe, og navnet har sat sig
+
+      // Kortets tekst toner ud, så vokser et lag fra kortets kanter til hele skærmen
+      kort.classList.add('tom');
+      await vent(450);
+      const r = kort.getBoundingClientRect();
+      sloer.style.setProperty('--t', r.top + 'px');
+      sloer.style.setProperty('--v', r.left + 'px');
+      sloer.style.setProperty('--h', innerWidth - r.right + 'px');
+      sloer.style.setProperty('--b', innerHeight - r.bottom + 'px');
+      sloer.style.transition = 'none';   // spring direkte til kortets kanter
+      sloer.classList.add('vis');
+      sloer.getBoundingClientRect();
+      sloer.style.transition = '';
+      sloer.classList.add('fuld');
+      await vent(1300);
+
+      indgang.classList.add('faerdig');
+      visForside(150);
+      sloer.classList.add('vaek');
+    }
+
+    document.getElementById('segl').addEventListener('click', aabn);
+    document.getElementById('spring').addEventListener('click', () => { igang = true; visForside(); });
+    if (roligt) visForside(0);
+  </script>
+</body>
+</html>

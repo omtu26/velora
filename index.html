@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VELORA – Dekoration til enhver anledning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/forside.css">
+  <link rel="stylesheet" href="css/kollektion.css">
+  <style>
+    :root { --blid: cubic-bezier(.22, 1, .36, 1); --tung: cubic-bezier(.76, 0, .24, 1); --bar: 72px; --brun: #5E4B3C; }
+
+    /* Papiret som baggrund på hele siden (ligger fast, mens man scroller) */
+    body { background: var(--elfenben); }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1;
+      background: url("assets/papir-tekstur.png") center / cover no-repeat;
+    }
+
+    /* ---------- Navnet, der bliver til logoet ---------- */
+    .stort-navn {
+      position: fixed; z-index: 30; left: 50%; top: 50%;
+      margin: 0; font-size: clamp(2.2rem, 7vw, 6.2rem);
+      color: var(--brun); text-decoration: none; /* mild mørkebrun */
+      transform-origin: 50% 50%;
+      will-change: transform;
+      white-space: nowrap;
+    }
+    .stort-navn span { display: inline-block; }
+
+    .tagline7 {
+      position: fixed; z-index: 30; left: 0; right: 0; top: calc(50% + clamp(2.6rem, 6vw, 5rem));
+      text-align: center; margin: 0; max-width: none;
+      font: italic 300 clamp(1.05rem, 1.8vw, 1.35rem) / 1.3 var(--font-display); color: var(--taupe);
+      opacity: 0; transition: opacity 1.4s ease 1.2s;
+    }
+    .klar .tagline7 { opacity: var(--vis, 1); transition-delay: 0s; }
+    body:not(.klar) .tagline7 { transition-delay: 1.2s; }
+
+    .hint7 {
+      position: fixed; z-index: 30; left: 50%; bottom: 4.5vh; translate: -50% 0;
+      display: grid; justify-items: center; gap: 12px;
+      font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: var(--taupe);
+      opacity: 0; transition: opacity 1.2s ease 2s;
+      pointer-events: none;
+    }
+    .hint7 i { width: 1px; height: 44px; background: var(--sand-dyb); transform-origin: top; animation: dryp 2.2s ease-in-out infinite; }
+    @keyframes dryp { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+    .klar .hint7 { opacity: var(--vis, 1); }
+    /* Når introen er færdig, følger tekst og pil scrollen med det samme */
+    .efter-intro .tagline7, .efter-intro .hint7 { transition: opacity .15s linear; transition-delay: 0s; }
+
+    /* Topbjælken: navnet lander i midten */
+    .bar7 {
+      position: fixed; z-index: 20; inset: 0 0 auto; height: var(--bar);
+      display: flex; align-items: center;
+      background: rgb(242 236 228 / calc(var(--bg, 0) * .92));
+      border-bottom: 1px solid rgb(227 216 201 / var(--bg, 0));
+      backdrop-filter: blur(calc(var(--bg, 0) * 8px));
+    }
+    .bar7 .beholder { display: flex; justify-content: space-between; }
+    .bar7 nav { display: flex; gap: var(--luft-5); opacity: var(--nav, 0); transform: translateY(calc((1 - var(--nav, 0)) * -6px)); }
+    .bar7 a { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--espresso); text-decoration: none; }
+
+    /* ---------- Indholdet ---------- */
+    .tom { height: 100svh; }
+
+    .hero7 { text-align: center; padding: var(--luft-6) 0 var(--luft-4); }
+    .hero7 .label { margin-bottom: var(--luft-4); }
+    .hero7 h1 { font-weight: 300; font-size: clamp(2.6rem, 5.6vw, 5.2rem); line-height: 1; margin: 0 auto; }
+    .hero7 h1 em { color: var(--sand-dyb); }
+    .maske { display: block; overflow: hidden; padding-bottom: .08em; }
+    .maske > span { display: block; transform: translateY(105%); transition: transform 1.4s var(--blid); }
+    .maske + .maske > span { transition-delay: .12s; }
+    .vist .maske > span { transform: none; }
+    .hero7 .label { opacity: 0; transition: opacity 1s ease; }
+    .hero7.vist .label { opacity: 1; }
+
+    .buer { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: clamp(1rem, 2.5vw, 2.5rem); align-items: end; padding: var(--luft-5) 0 var(--luft-6); }
+    .bue {
+      aspect-ratio: 3 / 3.5; border-radius: 999px 999px 0 0; overflow: hidden;
+      display: grid; place-items: center;
+      clip-path: inset(100% 0 0 0 round 999px 999px 0 0);
+      transition: clip-path 1.6s var(--tung);
+    }
+    .bue.midt { aspect-ratio: 3 / 3.9; }
+    .bue .indre { width: 100%; height: 100%; display: grid; place-items: center; transform: scale(1.15); transition: transform 2.2s var(--blid); will-change: transform; }
+    .bue .papir { width: 60%; font-size: clamp(11px, 1.25vw, 17px); }
+    .bue .papir--menu { width: 44%; }
+    .bue .papir--skilt { width: 52%; }
+    .bue-tekst { display: flex; justify-content: space-between; padding-top: var(--luft-3); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; opacity: 0; transition: opacity 1s ease 1s; }
+    .bue-tekst span:first-child { font: italic 400 1rem / 1 var(--font-display); letter-spacing: 0; text-transform: none; color: var(--taupe); }
+    .buer.vist .bue { clip-path: inset(0 0 0 0 round 999px 999px 0 0); }
+    .buer.vist .bue .indre { transform: scale(1); }
+    .buer.vist .bue-tekst { opacity: 1; }
+    .buer .kolonne:nth-child(2) .bue, .buer .kolonne:nth-child(2) .indre { transition-delay: 0s; }
+    .buer .kolonne:nth-child(1) .bue, .buer .kolonne:nth-child(1) .indre { transition-delay: .18s; }
+    .buer .kolonne:nth-child(3) .bue, .buer .kolonne:nth-child(3) .indre { transition-delay: .36s; }
+
+    .cta7 { text-align: center; padding-bottom: var(--luft-7); }
+
+    @media (max-width: 760px) {
+      .buer { grid-template-columns: 1fr 1fr; }
+      .buer .kolonne:first-child { display: none; }
+      .bue .papir--menu { width: 70%; font-size: 10px; }
+      .bue .papir--skilt { width: 70%; }
+      .bar7 nav a:not(:last-child) { display: none; }
+      .bar7 nav:first-child { visibility: hidden; }
+      .ikke-mobil { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stort-navn span, .maske > span { opacity: 1; filter: none; transform: none; transition: none; }
+      .bue { clip-path: none; transition: none; } .bue .indre { transform: none; }
+      .tagline7, .hint7 { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar7" id="bar">
+    <div class="beholder">
+      <nav><a href="#kollektion">Kollektion</a></nav>
+      <nav><a href="#proces">Bestilling</a><a href="#forespoergsel">Forespørg<span class="ikke-mobil">sel</span></a></nav>
+    </div>
+  </header>
+
+  <a class="logo stort-navn" id="navn" href="#" aria-label="Velora, til toppen"><span>V</span><span>E</span><span>L</span><span>O</span><span>R</span><span>A</span></a>
+  <p class="tagline7" id="tagline">Dekoration til enhver anledning</p>
+  <div class="hint7" id="hint" aria-hidden="true">Scroll<i></i></div>
+
+  <div class="tom" aria-hidden="true"></div>
+
+  <main>
+    <section class="kollektion beholder" id="kollektion">
+      <div class="sektion-top afslor hero7-tekst">
+        <span class="label">Kollektion</span>
+        <h2><span class="maske"><span>Tidligere arbejde,</span></span><span class="maske"><span><em>lavet til jeres dag</em></span></span></h2>
+        <p>Et udvalg af det, vi har lavet. Alt kan tilpasses med jeres navne, farver og størrelser – eller <a href="#forespoergsel" data-fra-bunden>designes helt fra bunden</a>.</p>
+      </div>
+      <div class="vaerker" id="vaerker"></div>
+      <article class="vaerk egen afslor" id="egen-ide">
+        <div class="egen-flade">
+          <span class="label">Jeres egen idé</span>
+          <p>Har I et inspirationsbillede?</p>
+          <span class="egen-tekst">Vi designer gerne fra bunden ud fra jeres billede eller beskrivelse.</span>
+          <a class="knap knap--kontur" href="#forespoergsel" data-fra-bunden>Design fra bunden</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="proces" id="proces">
+      <div class="beholder">
+        <div class="sektion-top afslor hero7-tekst">
+          <span class="label">Sådan bestiller du</span>
+          <h2><span class="maske"><span>Fra idé</span></span><span class="maske"><span><em>til realitet</em></span></span></h2>
+        </div>
+        <ol class="trin afslor">
+          <li>
+            <div class="trin-ikon"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="8" width="22" height="30" rx="1"/><path d="M14 30l6-7 5 5 3-3 4 5"/><circle cx="25" cy="15" r="2.4"/><path d="M30 44l8-8m0 0l-1 6m1-6l-6 1" /><rect x="30" y="16" width="14" height="10" rx="1"/></svg></div>
+            <h3>Kontakt os</h3>
+            <p>Med et designeksempel fra os eller et inspirationsbillede, I selv har.</p>
+          </li>
+          <li>
+            <div class="trin-ikon"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="12" y="8" width="28" height="36" rx="1"/><path d="M18 17h16M18 24h16M18 31h10"/><path d="M33 34l4 4 6-8"/></svg></div>
+            <h3>Udfyld forespørgslen</h3>
+            <p>Antal, størrelse, papir og dato for levering eller begivenhed – her på siden.</p>
+          </li>
+          <li>
+            <div class="trin-ikon"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 8H40v14L24 38 10 24z"/><circle cx="34" cy="14" r="2.4"/><path d="M20 24l6 6"/></svg></div>
+            <h3>I får en pris</h3>
+            <p>Når vi har modtaget jeres mail, vender vi tilbage med en pris.</p>
+          </li>
+          <li>
+            <div class="trin-ikon"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="12" y="8" width="28" height="36" rx="1"/><path d="M18 18h16M18 23h12"/><path d="M19 33l5 5 10-10"/></svg></div>
+            <h3>Eksempel</h3>
+            <p>Accepterer I prisen, laver vi et eksempel, som I kan se og godkende.</p>
+          </li>
+          <li>
+            <div class="trin-ikon"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 34c6-10 12-14 18-14s12 4 18 14"/><circle cx="12" cy="30" r="2.6"/><circle cx="19" cy="24.5" r="2.6"/><circle cx="26" cy="22" r="2.6"/><circle cx="33" cy="24.5" r="2.6"/><circle cx="40" cy="30" r="2.6"/><path d="M14 42h24"/></svg></div>
+            <h3>Vi udarbejder</h3>
+            <p>Kan I lide eksemplet, går vi videre og laver det ønskede produkt.</p>
+          </li>
+          <li>
+            <div class="trin-ikon"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="22" width="32" height="20" rx="1"/><rect x="8" y="16" width="36" height="7" rx="1"/><path d="M26 16v26"/><path d="M26 16c-4-7-11-6-10-2s6 3 10 2c4 1 9 2 10-2s-6-5-10 2"/></svg></div>
+            <h3>Afhentning eller levering</h3>
+            <p>I henter selv, eller får det leveret mod et gebyr.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="forespoergsel beholder" id="forespoergsel">
+      <div class="sektion-top afslor hero7-tekst">
+        <span class="label">Forespørgsel</span>
+        <h2><span class="maske"><span>Fortæl os,</span></span><span class="maske"><span><em>hvad I drømmer om</em></span></span></h2>
+        <p>Vælg et af vores designs, eller send et inspirationsbillede og få det lavet fra bunden. Vi vender tilbage på mail med en pris.</p>
+      </div>
+
+      <form class="f-form" id="forespoergsel-form" novalidate>
+        <input type="hidden" name="_subject" value="Ny forespørgsel fra hjemmesiden">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="Valgt design" id="f-valgt">
+        <div class="f-skjult" aria-hidden="true"><label>Lad være tom <input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+        <fieldset>
+          <legend>Hvad ønsker I?</legend>
+          <div class="type-valg">
+            <label><input type="radio" name="Type" value="Et af vores designs" checked><span><b>Et af vores designs</b><small>Vælg fra kollektionen og tilpas navne og størrelse.</small></span></label>
+            <label><input type="radio" name="Type" value="Design fra bunden"><span><b>Design fra bunden</b><small>Beskriv jeres idé og vedhæft jeres inspirationsbillede.</small></span></label>
+          </div>
+
+          <div id="blok-design" class="felt">
+            <label for="f-design">Design</label>
+            <select id="f-design" name="Design"><option value="">Vælg et design</option></select>
+            <p class="valgt-design" id="valgt-design" aria-live="polite"></p>
+          </div>
+
+          <div id="blok-bunden" class="f-gitter" hidden>
+            <div class="felt hel">
+              <label for="f-ide">Beskriv jeres idé</label>
+              <textarea id="f-ide" name="Idé" maxlength="1500" placeholder="Fx bordkort i hvid og guld med perler, til 80 gæster"></textarea>
+            </div>
+          </div>
+
+          <div id="blok-billede" class="f-upload" hidden>
+            <input id="f-billede" name="Billede" type="file" accept="image/*">
+            <label class="knap knap--kontur" for="f-billede" id="f-billede-label">Vedhæft inspirationsbillede</label>
+            <small class="f-hjaelp" id="f-billede-status" aria-live="polite">Valgfrit. JPG eller PNG, højst 5 MB.</small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Detaljer</legend>
+          <div class="f-gitter">
+            <div class="felt"><label for="f-antal">Antal stk.</label><input id="f-antal" name="Antal" type="number" min="1" max="10000" inputmode="numeric" required></div>
+            <div class="felt">
+              <label for="f-str" id="f-str-label">Størrelse</label>
+              <select id="f-str" name="Størrelse" required>
+                <option value="A7 · 10,5 × 7,4 cm">A7 · 10,5 × 7,4 cm</option>
+                <option value="A6 · 10,5 × 14,8 cm">A6 · 10,5 × 14,8 cm</option>
+                <option value="A5 · 14,8 × 21 cm">A5 · 14,8 × 21 cm</option>
+                <option value="Halv A4 · 10,5 × 29,7 cm">Halv A4 · 10,5 × 29,7 cm</option>
+                <option value="A4 · 21 × 29,7 cm">A4 · 21 × 29,7 cm</option>
+                <option value="Andet / ved ikke">Andet / ved ikke</option>
+              </select>
+            </div>
+            <div class="felt" id="blok-papir">
+              <label for="f-papir">Papir</label>
+              <select id="f-papir" name="Papir" required>
+                <option value="300 GSM">300 GSM</option>
+                <option value="250 GSM">250 GSM</option>
+                <option value="220 GSM">220 GSM</option>
+                <option value="Fotopapir">Fotopapir</option>
+                <option value="Andet / ved ikke">Andet / ved ikke</option>
+              </select>
+              <p class="f-hjaelp">Vi anbefaler 300 GSM til bordkort.</p>
+            </div>
+            <div class="felt" id="blok-produktdato"><label for="f-produktdato">Dato der skal stå på produktet</label><input id="f-produktdato" name="Dato på produktet" type="date"><p class="f-hjaelp">Fx datoen for forlovelsen eller kına-aftenen.</p></div>
+            <div class="felt"><label for="f-dato">Dato for levering eller begivenhed</label><input id="f-dato" name="Dato" type="date" required></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Jeres oplysninger</legend>
+          <div class="f-gitter">
+            <div class="felt"><label for="f-navn">Navn</label><input id="f-navn" name="Navn" maxlength="80" autocomplete="name" required></div>
+            <div class="felt"><label for="f-mail">Mail</label><input id="f-mail" name="Mail" type="email" maxlength="120" autocomplete="email" required></div>
+            <div class="felt"><label for="f-tlf">Telefon <span class="f-hjaelp">(valgfrit)</span></label><input id="f-tlf" name="Telefon" type="tel" maxlength="20" autocomplete="tel"></div>
+            <div class="felt hel"><label for="f-besked">Besked <span class="f-hjaelp">(valgfrit)</span></label><textarea id="f-besked" name="Besked" maxlength="2000"></textarea></div>
+          </div>
+        </fieldset>
+
+        <div class="f-send">
+          <button class="knap" type="submit">Send forespørgsel</button>
+          <p class="f-status" id="f-status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="fod">
+    <span class="logo">VELORA</span>
+    <p>Dekoration til enhver anledning</p>
+  </footer>
+
+
+  <script>
+    const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const navn = document.getElementById('navn');
+    const bar = document.getElementById('bar');
+    const rod = document.documentElement;
+    const klem = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const blød = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // rolig ind og ud
+
+    // Bogstaverne toner frem ét ad gangen
+    navn.querySelectorAll('span').forEach((s, i) => s.style.transitionDelay = (0.15 + i * 0.12) + 's');
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('klar')));
+    setTimeout(() => document.body.classList.add('efter-intro'), 3300);
+    addEventListener('scroll', () => document.body.classList.add('efter-intro'), { once: true, passive: true });
+
+    // Navnet følger scrollen: fra midten af skærmen til midten af topbjælken
+    const logoStr = 15; // px i topbjælken
+    function tegn() {
+      const t = roligt ? 1 : blød(klem(scrollY / (innerHeight * 0.7)));
+      const stor = parseFloat(getComputedStyle(navn).fontSize);
+      const skala = 1 + (logoStr / stor - 1) * t;
+      const y = (36 - innerHeight / 2) * t;                     // 36 = halvdelen af topbjælken
+      // translateX(.25em) til sidst opvejer spærringen efter sidste bogstav og skaleres med
+      navn.style.transform = `translate(-50%, -50%) translateY(${y}px) scale(${skala}) translateX(.25em)`;
+
+      const u = klem(scrollY / (innerHeight * 0.25));
+      rod.style.setProperty('--vis', 1 - u);
+      bar.style.setProperty('--bg', klem((scrollY - innerHeight * 0.6) / (innerHeight * 0.3)));
+      const nav = klem((scrollY - innerHeight * 0.55) / (innerHeight * 0.2));
+      bar.style.setProperty('--nav', nav);
+      bar.style.pointerEvents = nav > 0.5 ? 'auto' : 'none';
+    }
+
+    let ventende = false;
+    addEventListener('scroll', () => { if (!ventende) { ventende = true; requestAnimationFrame(() => { ventende = false; tegn(); }); } }, { passive: true });
+    addEventListener('resize', tegn);
+    tegn();
+
+    navn.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: roligt ? 'auto' : 'smooth' }); });
+
+    // Overskrift og buer afsløres, når de kommer ind på skærmen
+    const obs = new IntersectionObserver(poster => poster.forEach(p => {
+      if (p.isIntersecting) { p.target.classList.add('vist'); obs.unobserve(p.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.afslor').forEach(el => roligt ? el.classList.add('vist') : obs.observe(el));
+
+  </script>
+  <script src="data/kollektion.js"></script>
+  <script src="js/kollektion.js"></script>
+</body>
+</html>
